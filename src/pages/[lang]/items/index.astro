@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { t, langPaths, pick, fmtMoney, type Lang } from '../../../i18n';
+import { t, langPaths, pick, fmtMoney, rarityClass, plural, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
   return langPaths();
@@ -18,23 +18,24 @@ const rarities = uniq(items.map((i) => pick(i.data.rarity, lang)));
 
 <Base lang={lang} title={t(lang, 'items.title')} description={t(lang, 'items.desc')} path="/items/">
   <h1>{t(lang, 'items.title')}</h1>
-  <p class="lead">{t(lang, 'items.desc')} ({items.length})</p>
+  <p class="lead">{t(lang, 'items.desc')} {lang === 'ru' ? `В базе ${items.length.toLocaleString('ru-RU')} ${plural(items.length, ['предмет', 'предмета', 'предметов'], lang)}.` : `${items.length} items in the base.`}</p>
 
   {items.length === 0 ? (
     <p class="empty">{t(lang, 'items.empty')}</p>
   ) : (
     <>
       <div class="filters" data-pagefind-ignore>
-        <input id="q" type="search" placeholder={t(lang, 'items.filter')} autocomplete="off" />
-        <select id="cat">
+        <input id="q" type="search" placeholder={t(lang, 'items.filter')} aria-label={t(lang, 'items.filter')} autocomplete="off" />
+        <select id="cat" aria-label={t(lang, 'col.category')}>
           <option value="">{t(lang, 'items.allCategories')}</option>
           {categories.map((c) => <option value={c}>{c}</option>)}
         </select>
-        <select id="rar">
+        <select id="rar" aria-label={t(lang, 'col.rarity')}>
           <option value="">{t(lang, 'col.rarity')}: —</option>
           {rarities.map((r) => <option value={r}>{r}</option>)}
         </select>
       </div>
+      <div class="table-wrap">
       <table class="list">
         <thead>
           <tr>
@@ -47,18 +48,21 @@ const rarities = uniq(items.map((i) => pick(i.data.rarity, lang)));
         <tbody id="rows">
           {items.map((i) => (
             <tr
+              class={`rar-row ${rarityClass(i.data.rarity?.ru)}`}
               data-name={`${i.data.name.ru} ${i.data.name.en ?? ''}`.toLowerCase()}
               data-cat={pick(i.data.category, lang)}
               data-rar={pick(i.data.rarity, lang)}
             >
               <td><a href={`/${lang}/items/${i.id}/`}>{pick(i.data.name, lang)}</a></td>
               <td>{pick(i.data.category, lang)}</td>
-              <td>{pick(i.data.rarity, lang) || '—'}</td>
+              <td>{pick(i.data.rarity, lang) ? <span class={`rar ${rarityClass(i.data.rarity?.ru)}`}>{pick(i.data.rarity, lang)}</span> : '—'}</td>
               <td class="n">{fmtMoney(i.data.sell_price, i.data.sell_price_max, lang)}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
+      <p class="empty" id="none" hidden>{t(lang, 'items.none')} <button class="btn btn--secondary" type="button" id="reset">{t(lang, 'items.reset')}</button></p>
     </>
   )}
 
@@ -68,22 +72,26 @@ const rarities = uniq(items.map((i) => pick(i.data.rarity, lang)));
       var cat = document.getElementById('cat');
       var rar = document.getElementById('rar');
       var rows = document.querySelectorAll('#rows tr');
+      var none = document.getElementById('none'), wrap = document.querySelector('.table-wrap');
       if (!q || !cat || !rar) return;
       function apply() {
-        var s = q.value.trim().toLowerCase();
+        var s = q.value.trim().toLowerCase(), shown = 0;
         rows.forEach(function (r) {
-          r.hidden = !(
-            (!s || r.dataset.name.indexOf(s) !== -1) &&
+          var ok = (!s || r.dataset.name.indexOf(s) !== -1) &&
             (!cat.value || r.dataset.cat === cat.value) &&
-            (!rar.value || r.dataset.rar === rar.value)
-          );
+            (!rar.value || r.dataset.rar === rar.value);
+          r.hidden = !ok; if (ok) shown++;
         });
+        none.hidden = shown > 0; wrap.hidden = shown === 0;
       }
       q.addEventListener('input', apply);
       cat.addEventListener('change', apply);
       rar.addEventListener('change', apply);
+      document.getElementById('reset').addEventListener('click', function () { q.value = ''; cat.value = ''; rar.value = ''; apply(); q.focus(); });
       var p = new URLSearchParams(location.search);
-      if (p.get('q')) { q.value = p.get('q'); apply(); }
+      if (p.get('q')) q.value = p.get('q');
+      if (p.get('cat')) cat.value = p.get('cat');
+      apply();
     })();
   </script>
 </Base>

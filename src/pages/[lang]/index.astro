@@ -1,39 +1,83 @@
 ---
-import { getCollection } from 'astro:content';
+// Главная по taste-skill (hero centred, app-frame, split, moment letters-assemble, rail, faq, close-word).
+// Все цифры и строки окон берутся из коллекций: при обновлении данных главная обновится сама.
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { t, langPaths, fmtDate, type Lang, type UIKey } from '../../i18n';
+import { t, langPaths, pick, plural, type Lang, type UIKey } from '../../i18n';
+import '../../styles/home.css';
 
 export function getStaticPaths() {
   return langPaths();
 }
 
 const lang = Astro.params.lang as Lang;
+const L = (ru: string, en: string) => (lang === 'ru' ? ru : en);
+const loc = lang === 'ru' ? 'ru-RU' : 'en-US';
+const num = (n: number) => n.toLocaleString(loc);
+const shortDate = (d: Date) => d.toLocaleDateString(loc, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const money = (n?: number | null) => (typeof n === 'number' ? `$${num(n)}` : '—');
+const range = (a?: number | null, b?: number | null) =>
+  typeof a !== 'number' ? '—' : typeof b === 'number' && b !== a ? `$${num(a)} – ${num(b)}` : `$${num(a)}`;
 
+type Item = CollectionEntry<'items'>;
 const items = await getCollection('items');
-const locations = await getCollection('locations');
-const guides = (await getCollection('guides', (g) => g.data.lang === lang && !g.data.draft))
-  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
-  .slice(0, 6);
-const patches = (await getCollection('patches', (p) => p.data.lang === lang))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 5);
-const allGuides = await getCollection('guides', (g) => g.data.lang === lang && !g.data.draft);
-const allPatches = await getCollection('patches', (p) => p.data.lang === lang);
-
-const sections: { path: string; key: UIKey; desc: UIKey; count: number }[] = [
-  { path: '/items/', key: 'nav.items', desc: 'items.desc', count: items.length },
-  {
-    path: '/weapons/',
-    key: 'nav.weapons',
-    desc: 'weapons.desc',
-    count: items.filter((i) => !!i.data.weapon?.damage).length,
-  },
-  { path: '/locations/', key: 'nav.locations', desc: 'locations.desc', count: locations.length },
-  { path: '/guides/', key: 'nav.guides', desc: 'guides.desc', count: allGuides.length },
-  { path: '/patches/', key: 'nav.patches', desc: 'patches.desc', count: allPatches.length },
-].filter((s) => s.count > 0);
-
+const byId = (id: string) => items.find((i) => i.id === id);
+const weapons = items.filter((i) => i.data.weapon?.damage).sort((a, b) => (b.data.weapon?.dps ?? 0) - (a.data.weapon?.dps ?? 0));
+const guides = await getCollection('guides', (g) => g.data.lang === lang && !g.data.draft);
+const patches = (await getCollection('patches', (p) => p.data.lang === lang)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const slugOf = (id: string) => id.split('/').slice(1).join('/');
+
+// класс редкости по русскому названию
+const RC: Record<string, string> = { Обычный: 'r-c', Необычный: 'r-u', Эпический: 'r-e', Легендарный: 'r-l', Экзотический: 'r-x' };
+const rc = (i?: Item) => (i?.data.rarity?.ru ? RC[i.data.rarity.ru] ?? '' : '');
+const name = (i: Item) => pick(i.data.name, lang);
+
+// окно первого экрана: все бронежилеты, открыт самый дорогой
+const vests = items.filter((i) => /^vest\d/.test(i.id)).sort((a, b) => (a.data.sell_price ?? 0) - (b.data.sell_price ?? 0));
+const heroOpen = vests[vests.length - 1];
+const heroSrc = heroOpen ? t(lang, `source.${heroOpen.data.source}` as UIKey) : '';
+
+// окно базы: самое дорогое краденое, открыт второй предмет, рядом — его «семья» (кольца, ножи...)
+const valuables = items
+  .filter((i) => i.data.category.ru === 'Ценности (краденое)' && typeof i.data.sell_price === 'number')
+  .sort((a, b) => (b.data.sell_price ?? 0) - (a.data.sell_price ?? 0));
+const appOpen = valuables[1] ?? valuables[0];
+const family = (i: Item) => i.id.replace(/-\d+$/, '');
+const related = appOpen
+  ? items.filter((i) => i.id !== appOpen.id && family(i) === family(appOpen)).sort((a, b) => (b.data.sell_price ?? 0) - (a.data.sell_price ?? 0)).slice(0, 6)
+  : [];
+
+// рекорды оружия
+const maxBy = (k: 'dps' | 'range_m' | 'magazine') => weapons.reduce((m, w) => ((w.data.weapon?.[k] ?? 0) > (m.data.weapon?.[k] ?? 0) ? w : m), weapons[0]);
+const topDps = maxBy('dps'), topRange = maxBy('range_m'), topMag = maxBy('magazine');
+
+// лента патчей: 4 последних; в окошке — первый пункт текста патча
+const firstLine = (body?: string) =>
+  (body ?? '').split('\n').map((s) => s.replace(/^[-*]\s+/, '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim()).find((s) => s && !s.startsWith('*') && !s.startsWith('#')) ?? '';
+const rail = patches.slice(0, 4);
+const latest = patches[0];
+
+const guideBy = (slug: string) => guides.find((g) => slugOf(g.id) === slug);
+const starter = ['how-to-make-money', 'wipes', 'police', 'best-weapons'].map(guideBy).filter((g): g is NonNullable<typeof g> => !!g);
+
+const nItems = items.length, nWeapons = weapons.length, nGuides = guides.length;
+const h1 = L('Вики ROB RUN: цены, оружие, вайпы', 'ROB RUN wiki: prices, guns, wipes');
+
+const faq: [string, string][] = lang === 'ru'
+  ? [
+      ['ROB RUN бесплатная?', 'Да, это free-to-play в Steam. За деньги продают косметику и боевой пропуск.'],
+      ['Полицейские в игре боты?', 'Нет, копов играют люди. В городе не больше четырёх полицейских одновременно.'],
+      ['Что остаётся после вайпа?', 'Косметика, B-coin, внешность, обучение и накопленный срок. Деньги, вещи и базы сгорают.'],
+      ['Есть ли серверы в России?', 'Нет. Регионы: Европа и восток США, Азии не будет до конца 2026 года.'],
+      ['Можно ли ставить моды?', 'Нет. Любые изменения клиента, даже прицел, ведут к бану.'],
+    ]
+  : [
+      ['Is ROB RUN free?', 'Yes, it is free-to-play on Steam. Cosmetics and a battle pass are sold for money.'],
+      ['Are the cops bots?', 'No, police are real players. A city holds at most four cops at once.'],
+      ['What survives a wipe?', 'Cosmetics, B-coin, appearance, tutorial progress and prison time. Cash, items and bases are lost.'],
+      ['Which server regions exist?', 'Europe and East US. Asia and Oceania are not coming before the end of 2026.'],
+      ['Can I use mods?', 'No. Any client change, even a crosshair, gets you banned.'],
+    ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -41,50 +85,248 @@ const jsonLd = {
   name: t(lang, 'site.name'),
   url: new URL(`/${lang}/`, Astro.site).toString(),
   inLanguage: lang,
+  potentialAction: { '@type': 'SearchAction', target: new URL(`/${lang}/search/?q={query}`, Astro.site).toString(), 'query-input': 'required name=query' },
   about: { '@type': 'VideoGame', name: 'ROB RUN', author: { '@type': 'Organization', name: 'Kefir' } },
 };
+const desc = L(
+  `Фанатская база по ROB RUN: ${num(nItems)} ${plural(nItems, ['предмет', 'предмета', 'предметов'], lang)} с ценой у скупщика, ${nWeapons} ${plural(nWeapons, ['ствол', 'ствола', 'стволов'], lang)} с уроном и DPS, патчи и расписание серверов.`,
+  `A fan-made ROB RUN database: ${num(nItems)} items with fence prices, ${nWeapons} weapons with damage and DPS, patches and the server schedule.`,
+);
 ---
 
-<Base lang={lang} title={t(lang, 'site.name')} path="/" jsonLd={jsonLd}>
-  <h1>{t(lang, 'site.name')}</h1>
-  <p class="lead">{t(lang, 'site.tagline')}</p>
+<Base lang={lang} title={t(lang, 'site.name')} description={desc} path="/" jsonLd={jsonLd} home>
+  <main id="top" data-pagefind-body>
+    <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+      <div class="wrap"><div class="hero-text">
+        <div class="hero__c">
+          {latest && (
+            <a class="pill" href={`/${lang}/patches/#${slugOf(latest.id)}`}>
+              <span>{L('Патч', 'Patch')} {shortDate(latest.data.date)}</span>
+              <span class="muted">{latest.data.title}</span>
+            </a>
+          )}
+          <h1 id="hero-h">{h1}</h1>
+          <p class="hero__lead">
+            {L(
+              `${num(nItems)} ${plural(nItems, ['предмет', 'предмета', 'предметов'], lang)} с ценой у скупщика и ${nWeapons} ${plural(nWeapons, ['ствол', 'ствола', 'стволов'], lang)} с уроном и DPS. Цифры из файлов игры 0.7.0, у каждой указан источник.`,
+              `${num(nItems)} items with fence prices and ${nWeapons} weapons with damage and DPS. Numbers from game files 0.7.0, each with its source.`,
+            )}
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={`/${lang}/items/`}>{t(lang, 'nav.find')}</a>
+            <a class="btn btn--secondary" href={`/${lang}/weapons/`}>{L('Сравнить оружие', 'Compare weapons')}</a>
+          </div>
+        </div>
+        {heroOpen && (
+          <div class="hero__window" role="img" aria-label={L(`Поиск по вики: бронежилеты и цена «${name(heroOpen)}» у скупщика`, `Wiki search: body armor and the fence price of ${name(heroOpen)}`)}>
+            <div class="w ui" aria-hidden="true">
+              <div class="w__bar"><span class="w__dots"><i></i><i></i><i></i></span><span>{t(lang, 'nav.items')} / <b>{pick(heroOpen.data.category, lang)}</b></span></div>
+              <div class="w__body">
+                <div class="w__list">
+                  <div class="w__q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>{L('бронежилет', 'body armor')}<span>{vests.length}</span></div>
+                  {vests.map((v) => (
+                    <div class={`w__row ${rc(v)} ${v.id === heroOpen.id ? 'is-on' : ''}`}><i></i><b>{name(v)}</b><em>{money(v.data.sell_price)}</em></div>
+                  ))}
+                </div>
+                <div class="w__open">
+                  <span class={`w__tag ${rc(heroOpen)}`}><i></i>{pick(heroOpen.data.rarity, lang)} · {pick(heroOpen.data.category, lang)}</span>
+                  <p class="w__name">{name(heroOpen)}</p>
+                  <div class="w__price"><span>{t(lang, 'col.sell')}</span><b>{range(heroOpen.data.sell_price, heroOpen.data.sell_price_max)}</b></div>
+                  <dl class="w__facts">
+                    <div><dt>{t(lang, 'col.category')}</dt><dd>{pick(heroOpen.data.category, lang)}</dd></div>
+                    <div><dt>{t(lang, 'col.rarity')}</dt><dd>{pick(heroOpen.data.rarity, lang) || '—'}</dd></div>
+                    <div><dt>{L('Версия', 'Version')}</dt><dd>{heroOpen.data.checked_patch ?? '—'}</dd></div>
+                  </dl>
+                  <span class="w__src">{t(lang, 'source.label')}: {heroSrc}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div></div>
+    </section>
 
-  <h2>{t(lang, 'home.sections')}</h2>
-  <div class="grid">
-    {sections.map((s) => (
-      <a class="card" href={`/${lang}${s.path}`}>
-        <div class="num">{s.count}</div>
-        <h3>{t(lang, s.key)}</h3>
-        <p>{t(lang, s.desc)}</p>
-      </a>
-    ))}
-  </div>
+    <section class="section" id="items" aria-labelledby="items-h">
+      <div class="wrap">
+        <div class="grid">
+          <h2 id="items-h" class="span-5">{L(`База из ${num(nItems)} ${plural(nItems, ['предмета', 'предметов', 'предметов'], lang)}`, `${num(nItems)} items in one base`)}</h2>
+          <div class="span-6 start-7 stack-4">
+            <p>{L('Слева список по цене, справа карточка предмета: цена у скупщика, редкость и всё из той же категории. Фильтры по категории и редкости.', 'A list by price on the left, the item card on the right: fence price, rarity and everything from the same category. Filter by category and rarity.')}</p>
+            <a class="link" href={`/${lang}/items/`}>{L('Открыть все предметы', 'Open all items')}</a>
+          </div>
+        </div>
+        {appOpen && (
+          <div class="w ui app fill" role="img" aria-label={L(`Самое дорогое краденое и открытая карточка: ${name(appOpen)}`, `The most valuable stolen goods and the open card: ${name(appOpen)}`)}>
+            <div class="app__pane app__pane--list" aria-hidden="true">
+              <div class="w__list">
+                <div class="w__q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>{L('Ценности, дороже всего', 'Valuables, highest first')}<span>{valuables.length}</span></div>
+                {valuables.slice(0, 10).map((v) => (
+                  <div class={`w__row ${rc(v)} ${v.id === appOpen.id ? 'is-on' : ''}`}><i></i><b>{name(v)}</b><em>{money(v.data.sell_price)}</em></div>
+                ))}
+              </div>
+            </div>
+            <div class="app__pane app__pane--open" aria-hidden="true">
+              <div class="w__open">
+                <span class={`w__tag ${rc(appOpen)}`}><i></i>{[pick(appOpen.data.rarity, lang), pick(appOpen.data.category, lang)].filter(Boolean).join(' · ')}</span>
+                <p class="w__name">{name(appOpen)}</p>
+                <div class="w__price"><span>{t(lang, 'col.sell')}</span><b>{range(appOpen.data.sell_price, appOpen.data.sell_price_max)}</b></div>
+                <dl class="w__facts">
+                  <div><dt>{t(lang, 'col.category')}</dt><dd>{pick(appOpen.data.category, lang)}</dd></div>
+                  <div><dt>{t(lang, 'col.rarity')}</dt><dd>{pick(appOpen.data.rarity, lang) || '—'}</dd></div>
+                  <div><dt>{L('Версия', 'Version')}</dt><dd>{appOpen.data.checked_patch ?? '—'}</dd></div>
+                </dl>
+                {related.length > 0 && (
+                  <div class="w__rel"><b>{t(lang, 'item.related')}</b>
+                    <ul>{related.map((r) => <li>{name(r)}<em>{money(r.data.sell_price)}</em></li>)}</ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
 
-  {patches.length > 0 && (
-    <>
-      <h2>{t(lang, 'home.latestPatches')}</h2>
-      <ul class="links">
-        {patches.map((p) => (
-          <li>
-            <a href={`/${lang}/patches/#${slugOf(p.id)}`}>{p.data.title}</a>
-            <small>{fmtDate(p.data.date, lang)}</small>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
+    {weapons.length > 0 && (
+      <section class="section ground-surface" id="weapons" aria-labelledby="weapons-h">
+        <div class="wrap">
+          <div class="grid">
+            <div class="span-5 stack-6">
+              <h2 id="weapons-h">{L(`${nWeapons} ${plural(nWeapons, ['ствол', 'ствола', 'стволов'], lang)} в одной таблице`, `${nWeapons} weapons in one table`)}</h2>
+              <p class="t-lead">{L('Урон, урон в голову, скорострельность, магазин и дальность полного урона. Сортировка по любой колонке.', 'Damage, headshot damage, fire rate, magazine and full-damage range. Sort by any column.')}</p>
+              <div class="stack-2">
+                <p>{L(`Больше всех урона в секунду у ${name(topDps)}: ${topDps.data.weapon?.dps}.`, `Highest damage per second: ${name(topDps)}, ${topDps.data.weapon?.dps}.`)}</p>
+                <p>{L(`Дальше всех бьёт ${name(topRange)}: ${topRange.data.weapon?.range_m} м.`, `Longest full-damage range: ${name(topRange)}, ${topRange.data.weapon?.range_m} m.`)}</p>
+                <p>{L(`Самый большой магазин у ${name(topMag)}: ${topMag.data.weapon?.magazine} ${plural(topMag.data.weapon?.magazine ?? 0, ['патрон', 'патрона', 'патронов'], lang)}.`, `Biggest magazine: ${name(topMag)}, ${topMag.data.weapon?.magazine} rounds.`)}</p>
+              </div>
+              <a class="link" href={`/${lang}/weapons/`}>{L('Сравнить оружие', 'Compare weapons')}</a>
+            </div>
+            <div class="frame frame--split frame--lit span-6 start-7" style="--ratio: 100%" role="img" aria-label={L('Таблица оружия по урону в секунду', 'Weapon table sorted by damage per second')}>
+              <div class="stage stage--fade-br">
+                <div class="at-corner to-edge" style="--ax:56px;--ay:56px">
+                  <div class="w ui wt" aria-hidden="true">
+                    <div class="w__bar"><span class="w__dots"><i></i><i></i><i></i></span><span>{t(lang, 'nav.weapons')} / <b>DPS</b></span></div>
+                    <table>
+                      <thead><tr><th>{L('Ствол', 'Weapon')}</th><th class="is-sort">DPS</th><th>{t(lang, 'w.damage')}</th><th>{L('Выстр./мин', 'RPM')}</th><th>{t(lang, 'w.magazine')}</th></tr></thead>
+                      <tbody>
+                        {weapons.filter((w, i, a) => a.findIndex((x) => name(x).replace(/ Mk\d$/, '') === name(w).replace(/ Mk\d$/, '')) === i).slice(0, 9).map((w) => (
+                          <tr><td>{name(w)}</td><td class="is-sort">{w.data.weapon?.dps}</td><td>{w.data.weapon?.damage}</td><td>{w.data.weapon?.rpm}</td><td>{w.data.weapon?.magazine}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
 
-  {guides.length > 0 && (
-    <>
-      <h2>{t(lang, 'home.guides')}</h2>
-      <ul class="links">
-        {guides.map((g) => (
-          <li>
-            <a href={`/${lang}/guides/${slugOf(g.id)}/`}>{g.data.title}</a>
-            <small>{g.data.description}</small>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
+    <section class="section ground-surface" id="wipes" data-moment="letters-assemble" aria-labelledby="wipes-h">
+      <div class="wrap">
+        <h2 class="mo-la__type" id="wipes-h">{L('Вайп каждые 7 дней', 'A wipe every 7 days')}</h2>
+        <p class="mo-la__sub">{L('Новый сервер открывается каждый день. Имущество сгорает, косметика и срок остаются.', 'A new server opens every day. Property burns, cosmetics and prison time stay.')}</p>
+        <div class="w ui sched" role="img" aria-label={L('Расписание новых серверов: Европа в 17:00 UTC, восток США в 20:00 по Нью-Йорку', 'New server schedule: Europe at 17:00 UTC, East US at 20:00 New York time')}>
+          <div class="w__bar" aria-hidden="true"><span class="w__dots"><i></i><i></i><i></i></span><span>{L('Серверы', 'Servers')} / <b>{L('новые', 'new')}</b></span></div>
+          <div class="w__list" aria-hidden="true">
+            <div class="w__row r-u"><i></i><b>{L('Европа, 17:00 UTC', 'Europe, 17:00 UTC')}</b><em data-cd="eu">--:--:--</em></div>
+            <div class="w__row r-e"><i></i><b>{L('Восток США, 20:00 по Нью-Йорку', 'East US, 20:00 New York time')}</b><em data-cd="us">--:--:--</em></div>
+            <div class="w__row r-c"><i></i><b>{L('Онлайн в Steam', 'Online on Steam')}</b><em data-online>—</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {rail.length > 0 && (
+      <section class="section" id="patches" aria-labelledby="patches-h">
+        <div class="wrap">
+          <div class="section-head section-head--row">
+            <h2 id="patches-h">{t(lang, 'patches.title')}</h2>
+            <a class="link" href={`/${lang}/patches/`}>{L('Читать все патчи', 'Read all patches')}</a>
+          </div>
+          <ol class="grid rail">
+            {rail.map((p) => (
+              <li class="span-3">
+                <div class="panel"><div class="note"><b>{p.data.title}</b>{firstLine(p.body).slice(0, 90)}</div></div>
+                <div class="rail__line"></div>
+                <time class="t-label muted" datetime={p.data.date.toISOString()}>{shortDate(p.data.date)}</time>
+                <a class="t-card rail__title" href={`/${lang}/patches/#${slugOf(p.id)}`}>{p.data.title}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    <section class="section" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="grid">
+          <div class="span-5 stack-4">
+            <h2 id="faq-h">{L('Вопросы новичков', 'Questions from new players')}</h2>
+            <p>{L(`Короткие ответы. Подробности в ${nGuides} ${plural(nGuides, ['гайде', 'гайдах', 'гайдах'], lang)}.`, `Short answers. Details in ${nGuides} guides.`)}</p>
+            <a class="link" href={`/${lang}/guides/`}>{L('Читать гайды', 'Read the guides')}</a>
+            {starter.length > 0 && (
+              <nav class="w ui guides" aria-label={t(lang, 'guides.title')}>
+                <div class="w__bar" aria-hidden="true"><span class="w__dots"><i></i><i></i><i></i></span><span>{t(lang, 'guides.title')} / <b>{L('новичкам', 'start here')}</b></span></div>
+                <div class="w__list">
+                  {starter.map((g, i) => (
+                    <a class={`w__row ${['r-u', 'r-e', 'r-l', 'r-x'][i % 4]}`} href={`/${lang}/guides/${slugOf(g.id)}/`}><i></i><b>{g.data.title}</b><em>RU, EN</em></a>
+                  ))}
+                </div>
+              </nav>
+            )}
+          </div>
+          <div class="faq span-6 start-7">
+            {faq.map(([q, a]) => <div class="faq__item"><h3>{q}</h3><p>{a}</p></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer closing" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--word">
+        <div class="section-head--split">
+          <div>
+            <h2 id="close-h">{L('Цена любого предмета за секунду', 'Any item’s price in a second')}</h2>
+            <p class="t-lead">{L(`${num(nItems)} ${plural(nItems, ['предмет', 'предмета', 'предметов'], lang)}, данные игры 0.7.0.`, `${num(nItems)} items, game data 0.7.0.`)}</p>
+          </div>
+          <a class="btn btn--primary" href={`/${lang}/items/`}>{t(lang, 'nav.find')}</a>
+        </div>
+        <p class="close__word" aria-hidden="true">{t(lang, 'site.name')}</p>
+      </div>
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href={`/${lang}/`}><span class="mark" data-mark="stack" aria-hidden="true"></span>{t(lang, 'site.name')}</a>
+            <p class="footer__lede">{t(lang, 'footer.lede')}</p>
+          </div>
+          <div class="span-2 footer__col"><h3>{t(lang, 'nav.items')}</h3><ul><li><a href={`/${lang}/items/`}>{t(lang, 'menu.all')}</a></li><li><a href={`/${lang}/search/`}>{t(lang, 'nav.search')}</a></li></ul></div>
+          <div class="span-2 footer__col"><h3>{t(lang, 'nav.weapons')}</h3><ul><li><a href={`/${lang}/weapons/`}>{L('Таблица', 'Table')}</a></li><li><a href={`/${lang}/guides/best-weapons/`}>{L('Топ по DPS', 'Top by DPS')}</a></li></ul></div>
+          <div class="span-2 footer__col"><h3>{t(lang, 'nav.guides')}</h3><ul><li><a href={`/${lang}/guides/`}>{L('Все гайды', 'All guides')}</a></li><li><a href={`/${lang}/guides/faq/`}>FAQ</a></li></ul></div>
+          <div class="span-2 footer__col"><h3>{t(lang, 'nav.patches')}</h3><ul><li><a href={`/${lang}/patches/`}>{L('Хронология', 'Timeline')}</a></li><li><a href={`/${lang}/guides/wipes/`}>{L('Вайпы', 'Wipes')}</a></li></ul></div>
+        </div>
+        <div class="footer__legal">
+          <span>&copy; 2026 {t(lang, 'site.name')}. {t(lang, 'footer.disclaimer')}</span>
+          <div class="socials"></div>
+          <a href={`/${lang}/guides/about-wiki/`}>{t(lang, 'footer.data')}</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ soon: lang === 'ru' ? 'открывается' : 'opening', pre: lang === 'ru' ? 'через ' : 'in ' }}>
+    // обратный отсчёт до ежедневного открытия серверов: EU 17:00 UTC, East US 20:00 по Нью-Йорку
+    (function () {
+      function wall(ts, tz) { var o = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ts)).forEach(function (x) { o[x.type] = +x.value; }); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second); }
+      function nextAt(h, tz) { var now = Date.now(), w = wall(now, tz), d = new Date(w), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h); if (t <= w) t += 864e5; var ts = t - (w - now); return t - (wall(ts, tz) - ts); }
+      function fmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)); if (s < 1 || s >= 86399) return soon; return pre + [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(function (n) { return String(n).padStart(2, '0'); }).join(':'); }
+      var eu = document.querySelector('[data-cd="eu"]'), us = document.querySelector('[data-cd="us"]');
+      if (!eu || !us) return;
+      function tick() { eu.textContent = fmt(nextAt(17, 'UTC') - Date.now()); us.textContent = fmt(nextAt(20, 'America/New_York') - Date.now()); }
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
 </Base>

@@ -20,7 +20,7 @@ const locations = (await getCollection('locations')).sort((a, b) =>
   {locations.length === 0 ? (
     <p class="empty">{t(lang, 'locations.empty')}</p>
   ) : (
-    <table class="list">
+    <div class="table-wrap"><table class="list">
       <thead>
         <tr>
           <th>{t(lang, 'col.name')}</th>
@@ -37,6 +37,6 @@ const locations = (await getCollection('locations')).sort((a, b) =>
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   )}
 </Base>

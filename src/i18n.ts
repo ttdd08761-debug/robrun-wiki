@@ -3,6 +3,32 @@ export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'ru';
 
 const ru = {
+  'nav.find': 'Найти предмет',
+  'nav.faq': 'Вопросы',
+  skip: 'К содержимому',
+  'menu.sell': 'Что продать',
+  'menu.buy': 'Что купить',
+  'menu.all': 'Все предметы',
+  'lang.other': 'English',
+  'footer.lede': 'Фанатская база по ROB RUN',
+  'footer.data': 'Данные предметов: открытые данные ROB RUN Wiki',
+  'items.none': 'Ничего не нашлось. Сбрось фильтр или проверь написание.',
+  'items.reset': 'Сбросить фильтр',
+  'item.related': 'Ещё из этой категории',
+  'hero.title': 'Всё о ROB RUN — от первой кражи до теневого губернатора',
+  'hero.text': 'Цены у скупщика, оружие, вайпы, полиция и патчи. У каждой цифры — источник и версия игры.',
+  'search.placeholder': 'Предмет, оружие или вопрос',
+  'search.go': 'Найти',
+  hints: 'Часто ищут:',
+  'board.title': 'Город сейчас',
+  'board.online': 'Онлайн в Steam',
+  'board.eu': 'Новый сервер EU',
+  'board.euWhen': 'каждый день в 17:00 UTC',
+  'board.us': 'Новый сервер East US',
+  'board.usWhen': 'каждый день в 20:00 ET',
+  'board.note': 'Сервер живёт около 7 дней до вайпа.',
+  'home.start': 'С чего начать',
+  'logo.suffix': 'вики',
   'site.name': 'ROB RUN Вики',
   'site.tagline': 'База знаний по ROB RUN: предметы, локации, гайды и патчи',
   'nav.home': 'Главная',
@@ -70,6 +96,32 @@ const ru = {
 };
 
 const en: Record<keyof typeof ru, string> = {
+  'nav.find': 'Find an item',
+  'nav.faq': 'Questions',
+  skip: 'Skip to content',
+  'menu.sell': 'What to sell',
+  'menu.buy': 'What to buy',
+  'menu.all': 'All items',
+  'lang.other': 'Русский',
+  'footer.lede': 'A fan-made ROB RUN database',
+  'footer.data': 'Item data: ROB RUN Wiki open data',
+  'items.none': 'Nothing found. Clear the filter or check the spelling.',
+  'items.reset': 'Clear filter',
+  'item.related': 'More in this category',
+  'hero.title': 'Everything about ROB RUN, from your first theft to shadow governor',
+  'hero.text': 'Fence prices, weapons, wipes, police and patches. Every number shows its source and game version.',
+  'search.placeholder': 'Item, weapon or question',
+  'search.go': 'Search',
+  hints: 'Popular:',
+  'board.title': 'The city right now',
+  'board.online': 'Online on Steam',
+  'board.eu': 'New EU server',
+  'board.euWhen': 'daily at 17:00 UTC',
+  'board.us': 'New East US server',
+  'board.usWhen': 'daily at 20:00 ET',
+  'board.note': 'A server lives about 7 days before wipe.',
+  'home.start': 'Where to start',
+  'logo.suffix': 'wiki',
   'site.name': 'ROB RUN Wiki',
   'site.tagline': 'ROB RUN knowledge base: items, locations, guides and patches',
   'nav.home': 'Home',
@@ -164,6 +216,16 @@ export const fmtDate = (d: Date, lang: Lang) =>
 export const fmtNum = (n: number | null | undefined, lang: Lang) =>
   typeof n === 'number' ? n.toLocaleString(locale(lang)) : '—';
 
+/** CSS-класс редкости по русскому названию. */
+const RARITY: Record<string, string> = {
+  Обычный: 'common',
+  Необычный: 'uncommon',
+  Эпический: 'epic',
+  Легендарный: 'legendary',
+  Экзотический: 'exotic',
+};
+export const rarityClass = (ru: string | null | undefined) => (ru && RARITY[ru] ? `rar-${RARITY[ru]}` : '');
+
 /** Цена в долларах игры: "$1 500" или диапазон "$1 500 – 2 250". */
 export const fmtMoney = (min: number | null | undefined, max: number | null | undefined, lang: Lang) => {
   if (typeof min !== 'number') return '—';
@@ -173,3 +235,13 @@ export const fmtMoney = (min: number | null | undefined, max: number | null | un
 
 export const paragraphs = (text: string) =>
   text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+/** Склонение: plural(5, ['предмет','предмета','предметов'], 'ru'). */
+export const plural = (n: number, forms: [string, string, string] | [string, string], lang: Lang) => {
+  if (lang === 'en') return n === 1 ? forms[0] : forms[1];
+  const f = forms as [string, string, string];
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return f[0];
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return f[1];
+  return f[2];
+};

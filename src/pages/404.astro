@@ -1,21 +1,12 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
 ---
 
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>404 — ROB RUN Wiki</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <main class="wrap">
-      <h1>404</h1>
-      <p>Страница не найдена · Page not found</p>
-      <p><a href="/ru/">На главную</a> · <a href="/en/">Back to home</a></p>
-    </main>
-  </body>
-</html>
+<Base lang="ru" title="404" path="/" alternates={[]} noindex>
+  <h1>Страница не найдена</h1>
+  <p class="lead">Такой страницы нет. Возможно, предмет переименовали после патча. Page not found.</p>
+  <div class="btn-row">
+    <a class="btn btn--primary" href="/ru/items/">Найти предмет</a>
+    <a class="btn btn--secondary" href="/en/">English</a>
+  </div>
+</Base>

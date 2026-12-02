@@ -2,7 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import EntryMeta from '../../../components/EntryMeta.astro';
-import { LANGS, t, pick, pickList, fmtNum, fmtMoney, paragraphs, type Lang } from '../../../i18n';
+import { LANGS, t, pick, pickList, fmtNum, fmtMoney, paragraphs, rarityClass, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
   const items = await getCollection('items');
@@ -112,13 +112,13 @@ const jsonLd = {
       )}
     </div>
 
-    <aside class="infobox">
+    <aside class={`infobox ${rarityClass(d.rarity?.ru)}`}>
       {d.image && <img src={d.image} alt={name} width="200" height="200" loading="lazy" />}
+      {sell && <div class="price"><small>{t(lang, 'col.sell')}</small>{sell}</div>}
       <dl>
         <dt>{t(lang, 'col.category')}</dt><dd>{category}</dd>
-        {rarity && (<><dt>{t(lang, 'col.rarity')}</dt><dd>{rarity}</dd></>)}
+        {rarity && (<><dt>{t(lang, 'col.rarity')}</dt><dd><span class={`rar ${rarityClass(d.rarity?.ru)}`}>{rarity}</span></dd></>)}
         {typeof d.price === 'number' && (<><dt>{t(lang, 'col.price')}</dt><dd>{fmtMoney(d.price, null, lang)}</dd></>)}
-        {sell && (<><dt>{t(lang, 'col.sell')}</dt><dd>{sell}</dd></>)}
         {w?.damage && (<><dt>{t(lang, 'w.damage')}</dt><dd>{w.damage}</dd></>)}
         {w?.dps && (<><dt>{t(lang, 'w.dps')}</dt><dd>{w.dps}</dd></>)}
       </dl>
