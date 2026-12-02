@@ -3,7 +3,7 @@
 // Все цифры и строки окон берутся из коллекций: при обновлении данных главная обновится сама.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { t, langPaths, pick, plural, type Lang, type UIKey } from '../../i18n';
+import { t, langPaths, pick, plural, type Lang } from '../../i18n';
 import '../../styles/home.css';
 
 export function getStaticPaths() {
@@ -31,11 +31,6 @@ const slugOf = (id: string) => id.split('/').slice(1).join('/');
 const RC: Record<string, string> = { Обычный: 'r-c', Необычный: 'r-u', Эпический: 'r-e', Легендарный: 'r-l', Экзотический: 'r-x' };
 const rc = (i?: Item) => (i?.data.rarity?.ru ? RC[i.data.rarity.ru] ?? '' : '');
 const name = (i: Item) => pick(i.data.name, lang);
-
-// окно первого экрана: все бронежилеты, открыт самый дорогой
-const vests = items.filter((i) => /^vest\d/.test(i.id)).sort((a, b) => (a.data.sell_price ?? 0) - (b.data.sell_price ?? 0));
-const heroOpen = vests[vests.length - 1];
-const heroSrc = heroOpen ? t(lang, `source.${heroOpen.data.source}` as UIKey) : '';
 
 // окно базы: самое дорогое краденое, открыт второй предмет, рядом — его «семья» (кольца, ножи...)
 const valuables = items
@@ -70,6 +65,77 @@ const guideBy = (slug: string) => guides.find((g) => slugOf(g.id) === slug);
 const starter = ['how-to-make-money', 'wipes', 'police', 'best-weapons'].map(guideBy).filter((g): g is NonNullable<typeof g> => !!g);
 
 const nItems = items.length, nWeapons = weapons.length, nGuides = guides.length;
+
+// ---- первый экран: лист с персонажами (персонажи — команда вики, не из игры; цифры — из базы) ----
+type Chip = [string, string];
+type Slide = { kicker: string; title: string; sub: string; lbl: string; text: string; more: string; href: string; img: string; who: string; chips: Chip[] };
+const P = (n: number, f: [string, string, string], e: [string, string]) => L(`${num(n)} ${plural(n, f, lang)}`, `${num(n)} ${n === 1 ? e[0] : e[1]}`);
+const nPatches = patches.length;
+const crew = {
+  nika: L('Ника «Ухмылка»', 'Nika “Grin”'),
+  vera: L('Вера «Шов»', 'Vera “Stitch”'),
+  shade: L('Тень', 'Shade'),
+  boris: L('Борис «Лента»', 'Boris “Belt”'),
+  skull: L('Череп', 'Skull'),
+};
+const weaponSlide = (id: string, img: string, who: string, kicker: string, lead: 'dps' | 'range_m' | 'magazine'): Slide | null => {
+  const it = byId(id); const w = it?.data.weapon;
+  if (!it || !w) return null;
+  const st: Record<typeof lead, Chip> = {
+    dps: [`${w.dps} DPS`, L('урон в секунду', 'damage per second')],
+    range_m: [`${w.range_m} ${L('м', 'm')}`, L('дальность полного урона', 'full-damage range')],
+    magazine: [P(w.magazine ?? 0, ['патрон', 'патрона', 'патронов'], ['round', 'rounds']), L('магазин', 'magazine')],
+  };
+  const rest = (['dps', 'range_m', 'magazine'] as const).filter((k) => k !== lead).map((k) => st[k]);
+  return {
+    kicker, title: name(it), sub: `${pick(it.data.category, lang)} · ${L('в руках у', 'carried by')} ${who}`,
+    lbl: st[lead][0] + (lead === 'range_m' ? L(' — полный урон', ' of full damage') : ''),
+    text: L(
+      `Урон ${w.damage}, в голову ${w.headshot_damage}, ${w.rpm} выстрелов в минуту, магазин на ${w.magazine} ${plural(w.magazine ?? 0, ['патрон', 'патрона', 'патронов'], lang)}. Полный урон до ${w.range_m} м, DPS ${w.dps}.`,
+      `Damage ${w.damage}, headshot ${w.headshot_damage}, ${w.rpm} rounds per minute, ${w.magazine}-round magazine. Full damage up to ${w.range_m} m, DPS ${w.dps}.`,
+    ),
+    more: L('Открыть карточку', 'Open the item'), href: `/${lang}/items/${it.id}/`, img, who,
+    chips: [st[lead], ...rest],
+  };
+};
+const vest = byId('vest5-m1');
+const gameVer = items.find((i) => i.data.checked_patch)?.data.checked_patch ?? '';
+const slides: Slide[] = [
+  {
+    kicker: latest ? `${L('Патч', 'Patch')} ${shortDate(latest.data.date)} · ${L('версия', 'version')} ${gameVer}` : '',
+    title: 'ROB RUN', sub: L('Вики: цены, оружие, вайпы', 'Wiki: prices, guns, wipes'),
+    lbl: L('Всё по игре в одном месте', 'The whole game in one place'),
+    text: L(
+      `Цены скупщика на ${P(nItems, ['предмет', 'предмета', 'предметов'], ['item', 'items'])}, урон и DPS ${num(nWeapons)} ${plural(nWeapons, ['ствола', 'стволов', 'стволов'], lang)}, расписание вайпов и разбор каждого патча. Цифры взяты из файлов игры.`,
+      `Fence prices for ${num(nItems)} items, damage and DPS for ${nWeapons} weapons, the wipe schedule and every patch explained. Numbers come from the game files.`,
+    ),
+    more: L('Все предметы', 'All items'), href: `/${lang}/items/`, img: '/images/hero/nika.webp', who: crew.nika,
+    chips: [
+      [P(nItems, ['предмет', 'предмета', 'предметов'], ['item', 'items']), L('с ценой у скупщика', 'with fence prices')],
+      [P(nWeapons, ['ствол', 'ствола', 'стволов'], ['weapon', 'weapons']), L('урон и DPS', 'damage and DPS')],
+      [P(nPatches, ['патч', 'патча', 'патчей'], ['patch', 'patches']), L('с разбором изменений', 'with every change')],
+    ],
+  },
+  weaponSlide('apscalar-m3', '/images/hero/vera.webp', crew.vera, L('Лучший урон в секунду', 'Top damage per second'), 'dps'),
+  weaponSlide('weapon-drm14-mk3', '/images/hero/shade.webp', crew.shade, L('Самая дальняя', 'Longest reach'), 'range_m'),
+  weaponSlide('m249-m2', '/images/hero/boris.webp', crew.boris, L('Самый большой магазин', 'Biggest magazine'), 'magazine'),
+  vest ? {
+    kicker: L('Лучшая броня', 'Best armor'), title: name(vest), sub: `${pick(vest.data.category, lang)} · ${L('носит', 'worn by')} ${crew.skull}`,
+    lbl: t(lang, 'col.sell'),
+    text: L(
+      `Самый дорогой бронежилет в базе: скупщик даёт ${range(vest.data.sell_price, vest.data.sell_price_max)}.`,
+      `The most valuable body armor in the database: the fence pays ${range(vest.data.sell_price, vest.data.sell_price_max)}.`,
+    ),
+    more: L('Открыть карточку', 'Open the item'), href: `/${lang}/items/${vest.id}/`, img: '/images/hero/skull.webp', who: crew.skull,
+    chips: [
+      [range(vest.data.sell_price, vest.data.sell_price_max), L('цена у скупщика', 'fence price')],
+      [pick(vest.data.rarity, lang) || '—', L('редкость', 'rarity')],
+      [pick(vest.data.category, lang), L('категория', 'category')],
+    ],
+  } : null,
+].filter((x): x is Slide => !!x);
+const s0 = slides[0];
+const pad2 = (n: number) => String(n).padStart(2, '0');
 const h1 = L('Вики ROB RUN: цены, оружие, вайпы', 'ROB RUN wiki: prices, guns, wipes');
 
 const faq: [string, string][] = lang === 'ru'
@@ -105,54 +171,36 @@ const desc = L(
 
 <Base lang={lang} title={t(lang, 'site.name')} description={desc} path="/" jsonLd={jsonLd} home>
   <main id="top" data-pagefind-body>
-    <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
-      <div class="wrap"><div class="hero-text">
-        <div class="hero__c">
-          {latest && (
-            <a class="pill" href={`/${lang}/patches/#${slugOf(latest.id)}`}>
-              <span>{L('Патч', 'Patch')} {shortDate(latest.data.date)}</span>
-              <span class="muted">{latest.data.title}</span>
-            </a>
-          )}
-          <h1 id="hero-h">{h1}</h1>
-          <p class="hero__lead">
-            {L(
-              `${num(nItems)} ${plural(nItems, ['предмет', 'предмета', 'предметов'], lang)} с ценой у скупщика и ${nWeapons} ${plural(nWeapons, ['ствол', 'ствола', 'стволов'], lang)} с уроном и DPS. Цифры из файлов игры 0.7.0, у каждой указан источник.`,
-              `${num(nItems)} items with fence prices and ${nWeapons} weapons with damage and DPS. Numbers from game files 0.7.0, each with its source.`,
-            )}
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href={`/${lang}/items/`}>{t(lang, 'nav.find')}</a>
-            <a class="btn btn--secondary" href={`/${lang}/weapons/`}>{L('Сравнить оружие', 'Compare weapons')}</a>
+    <section class="rr-stage" aria-roledescription={L('карусель', 'carousel')} aria-label={L('Главное в ROB RUN', 'ROB RUN highlights')}>
+      <div class="rr-sheet">
+        <div class="rr-ghost" aria-hidden="true">ROB RUN</div>
+        <div class="rr-hero" id="rr-hero">
+          <div class="rr-copy">
+            <span class="rr-kicker" data-swap data-f="kicker">{s0.kicker}</span>
+            <h1 class="rr-title" id="hero-h" data-swap><span data-f="title">{s0.title}</span><small data-f="sub">{s0.sub}</small></h1>
+            <div class="rr-lede" data-swap><b data-f="lbl">{s0.lbl}</b><p data-f="text">{s0.text}</p></div>
+            <a class="rr-more" href={s0.href} data-swap data-f="more">{s0.more}</a>
+            <span class="rr-scroll" aria-hidden="true"><i></i>{L('Листайте вниз', 'Scroll down')}</span>
+          </div>
+          <div class="rr-figure">
+            <div class="rr-art" data-f="art" data-src={s0.img}><img src={s0.img} alt="" width="1000" height="1039" fetchpriority="high" decoding="async" /></div>
+            {s0.chips.map((c, k) => (
+              <div class={`rr-chip rr-chip--${'abc'[k]}`} data-swap data-f={`c${k}`}>{c[0]}<span>{c[1]}</span></div>
+            ))}
+            <span class="rr-who" data-swap data-f="who">{L('Персонаж вики', 'Wiki character')}: {s0.who}</span>
+          </div>
+          <div class="rr-pager">
+            <span data-f="num">01</span>
+            <ol>
+              {slides.map((x, k) => (
+                <li><button type="button" data-go={k} aria-label={`${L('Слайд', 'Slide')} ${k + 1}: ${x.title}`} aria-current={k === 0 ? 'true' : 'false'}><i></i></button></li>
+              ))}
+            </ol>
+            <span>{pad2(slides.length)}</span>
           </div>
         </div>
-        {heroOpen && (
-          <div class="hero__window" role="img" aria-label={L(`Поиск по вики: бронежилеты и цена «${name(heroOpen)}» у скупщика`, `Wiki search: body armor and the fence price of ${name(heroOpen)}`)}>
-            <div class="w ui" aria-hidden="true">
-              <div class="w__bar"><span class="w__dots"><i></i><i></i><i></i></span><span>{t(lang, 'nav.items')} / <b>{pick(heroOpen.data.category, lang)}</b></span></div>
-              <div class="w__body">
-                <div class="w__list">
-                  <div class="w__q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>{L('бронежилет', 'body armor')}<span>{vests.length}</span></div>
-                  {vests.map((v) => (
-                    <div class={`w__row ${rc(v)} ${v.id === heroOpen.id ? 'is-on' : ''}`}><i></i><b>{name(v)}</b><em>{money(v.data.sell_price)}</em></div>
-                  ))}
-                </div>
-                <div class="w__open">
-                  <span class={`w__tag ${rc(heroOpen)}`}><i></i>{pick(heroOpen.data.rarity, lang)} · {pick(heroOpen.data.category, lang)}</span>
-                  <p class="w__name">{name(heroOpen)}</p>
-                  <div class="w__price"><span>{t(lang, 'col.sell')}</span><b>{range(heroOpen.data.sell_price, heroOpen.data.sell_price_max)}</b></div>
-                  <dl class="w__facts">
-                    <div><dt>{t(lang, 'col.category')}</dt><dd>{pick(heroOpen.data.category, lang)}</dd></div>
-                    <div><dt>{t(lang, 'col.rarity')}</dt><dd>{pick(heroOpen.data.rarity, lang) || '—'}</dd></div>
-                    <div><dt>{L('Версия', 'Version')}</dt><dd>{heroOpen.data.checked_patch ?? '—'}</dd></div>
-                  </dl>
-                  <span class="w__src">{t(lang, 'source.label')}: {heroSrc}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div></div>
+        <span class="rr-mark" aria-hidden="true">RR</span>
+      </div>
     </section>
 
     <section class="section" id="items" aria-labelledby="items-h">
@@ -366,6 +414,44 @@ const desc = L(
           if (e.detail === 0 || reduce.matches) { open.classList.remove('is-swapping'); fill(o); return; }
           open.classList.add('is-swapping');
           timer = setTimeout(function () { fill(o); open.classList.remove('is-swapping'); }, 120);
+        });
+      });
+    })();
+  </script>
+  <script is:inline type="application/json" id="rr-slides" set:html={JSON.stringify(slides)} />
+  <script is:inline>
+    // первый экран: точки справа меняют слайд (размытие 2px, 130 + 220 мс); с клавиатуры — мгновенно
+    (function () {
+      var hero = document.getElementById('rr-hero'); if (!hero) return;
+      var S = JSON.parse(document.getElementById('rr-slides').textContent);
+      var f = function (k) { return hero.querySelector('[data-f="' + k + '"]'); };
+      var btns = hero.querySelectorAll('[data-go]');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      var cur = 0, timer = 0;
+      S.forEach(function (x) { var im = new Image(); im.src = x.img; });
+      function fill(i) {
+        var s = S[i];
+        f('kicker').textContent = s.kicker; f('title').textContent = s.title; f('sub').textContent = s.sub;
+        f('lbl').textContent = s.lbl; f('text').textContent = s.text;
+        var a = f('more'); a.textContent = s.more; a.href = s.href;
+        f('who').textContent = f('who').textContent.split(':')[0] + ': ' + s.who;
+        f('num').textContent = (i < 9 ? '0' : '') + (i + 1);
+        var art = f('art');
+        if (art.dataset.src !== s.img) { art.dataset.src = s.img; art.querySelector('img').src = s.img; }
+        art.classList.remove('is-swap');
+        for (var c = 0; c < 3; c++) {
+          var el = f('c' + c); if (!el) continue;
+          el.textContent = ''; el.append(s.chips[c][0]);
+          var sp = document.createElement('span'); sp.textContent = s.chips[c][1]; el.append(sp);
+        }
+        btns.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          var i = +b.dataset.go; if (i === cur) return; cur = i; clearTimeout(timer);
+          if (e.detail === 0 || reduce.matches) { hero.classList.remove('is-out'); fill(i); return; }
+          hero.classList.add('is-out'); f('art').classList.add('is-swap');
+          timer = setTimeout(function () { fill(i); hero.classList.remove('is-out'); }, 130);
         });
       });
     })();

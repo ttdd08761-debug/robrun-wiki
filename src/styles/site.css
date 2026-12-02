@@ -37,13 +37,13 @@ table.list td a:hover { color: var(--accent); }
 /* редкость: ромб цвета редкости */
 .rar { display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
 .rar::before { content: ""; width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: var(--rc, var(--muted)); flex: none; }
-.rar-common { --rc: #8b95a5; } .rar-uncommon { --rc: #6fbf73; } .rar-epic { --rc: #6aa7e8; } .rar-legendary { --rc: #e8a64f; } .rar-exotic { --rc: #e8708f; }
+.rar-common { --rc: #7d8594; } .rar-uncommon { --rc: #3f9a48; } .rar-epic { --rc: #3f78c4; } .rar-legendary { --rc: #c4861f; } .rar-exotic { --rc: #c4566d; }
 tr.rar-row td:first-child { box-shadow: inset 3px 0 0 var(--rc, transparent); }
 
 /* страница записи: текст и карточка-окно */
 .entry { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-7); align-items: start; }
 @media (max-width: 899px) { .entry { grid-template-columns: 1fr; } .entry > aside { order: -1; } }
-.infobox { background: #111614; border: 1px solid var(--line); border-top: 3px solid var(--rc, var(--line)); border-radius: var(--r-md); padding: var(--s-5); display: grid; gap: var(--s-4); }
+.infobox { background: var(--surface); box-shadow: 0 24px 48px -32px rgb(0 0 0 / .3); border: 1px solid var(--line); border-top: 3px solid var(--rc, var(--line)); border-radius: var(--r-md); padding: var(--s-5); display: grid; gap: var(--s-4); }
 .infobox img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--r-sm); }
 .infobox .price { display: grid; gap: 2px; padding: var(--s-4); border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 12%, transparent); }
 .infobox .price span { color: var(--muted); font-size: var(--t-label); }
@@ -55,7 +55,7 @@ tr.rar-row td:first-child { box-shadow: inset 3px 0 0 var(--rc, transparent); }
 .meta { display: flex; gap: var(--s-3) var(--s-5); flex-wrap: wrap; color: var(--muted); font-size: var(--t-small); margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .meta a { color: var(--muted); }
 .badge { display: inline-block; font-size: var(--t-label); padding: 0 var(--s-2); border-radius: 999px; border: 1px solid currentColor; }
-.src-game { color: #6fbf73; } .src-official { color: #6aa7e8; } .src-community { color: var(--accent); } .src-unconfirmed { color: #e8708f; }
+.src-game { color: #2f7a37; } .src-official { color: #2f62a8; } .src-community { color: var(--accent); } .src-unconfirmed { color: #a8394f; }
 
 /* списки ссылок (гайды, патчи) */
 ul.links { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); max-width: 860px; }
@@ -92,3 +92,9 @@ ul.links a small { display: block; color: var(--muted); font-size: var(--t-small
 html:not([data-motion="off"]) .btn { transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
 html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion="off"]) .btn:active { transform: none; } }
+
+/* таблицы: название в одну строку и закреплено при горизонтальной прокрутке */
+table.list td:first-child a { white-space: nowrap; }
+table.list th:first-child, table.list td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+table.list th:first-child { background: var(--surface); }
+table.list th[data-k="n"] { text-align: right; }
