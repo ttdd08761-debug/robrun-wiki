@@ -42,10 +42,19 @@ const valuables = items
   .filter((i) => i.data.category.ru === 'Ценности (краденое)' && typeof i.data.sell_price === 'number')
   .sort((a, b) => (b.data.sell_price ?? 0) - (a.data.sell_price ?? 0));
 const appOpen = valuables[1] ?? valuables[0];
+const appRows = valuables.slice(0, 10);
 const family = (i: Item) => i.id.replace(/-\d+$/, '');
-const related = appOpen
-  ? items.filter((i) => i.id !== appOpen.id && family(i) === family(appOpen)).sort((a, b) => (b.data.sell_price ?? 0) - (a.data.sell_price ?? 0)).slice(0, 6)
-  : [];
+const relatedOf = (x: Item) =>
+  items.filter((i) => i.id !== x.id && family(i) === family(x)).sort((a, b) => (b.data.sell_price ?? 0) - (a.data.sell_price ?? 0)).slice(0, 6);
+const related = appOpen ? relatedOf(appOpen) : [];
+const appData = appRows.map((v) => ({
+  name: name(v),
+  rar: pick(v.data.rarity, lang),
+  rc: rc(v),
+  cat: pick(v.data.category, lang),
+  price: range(v.data.sell_price, v.data.sell_price_max),
+  rel: relatedOf(v).map((r) => [name(r), money(r.data.sell_price)]),
+}));
 
 // рекорды оружия
 const maxBy = (k: 'dps' | 'range_m' | 'magazine') => weapons.reduce((m, w) => ((w.data.weapon?.[k] ?? 0) > (m.data.weapon?.[k] ?? 0) ? w : m), weapons[0]);
@@ -156,30 +165,28 @@ const desc = L(
           </div>
         </div>
         {appOpen && (
-          <div class="w ui app fill" role="img" aria-label={L(`Самое дорогое краденое и открытая карточка: ${name(appOpen)}`, `The most valuable stolen goods and the open card: ${name(appOpen)}`)}>
-            <div class="app__pane app__pane--list" aria-hidden="true">
-              <div class="w__list">
-                <div class="w__q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>{L('Ценности, дороже всего', 'Valuables, highest first')}<span>{valuables.length}</span></div>
-                {valuables.slice(0, 10).map((v) => (
-                  <div class={`w__row ${rc(v)} ${v.id === appOpen.id ? 'is-on' : ''}`}><i></i><b>{name(v)}</b><em>{money(v.data.sell_price)}</em></div>
+          <div class="w ui ui-app app fill" data-app>
+            <div class="app__pane app__pane--list">
+              <div class="w__list" role="group" aria-label={L('Самое дорогое краденое', 'The most valuable stolen goods')}>
+                <div class="w__q" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>{L('Ценности, дороже всего', 'Valuables, highest first')}<span>{valuables.length}</span></div>
+                {appRows.map((v, k) => (
+                  <button type="button" class={`w__row ${rc(v)} ${v.id === appOpen.id ? 'is-on' : ''}`} data-i={k} aria-pressed={v.id === appOpen.id ? 'true' : 'false'}><i></i><b>{name(v)}</b><em>{money(v.data.sell_price)}</em></button>
                 ))}
               </div>
             </div>
-            <div class="app__pane app__pane--open" aria-hidden="true">
-              <div class="w__open">
-                <span class={`w__tag ${rc(appOpen)}`}><i></i>{[pick(appOpen.data.rarity, lang), pick(appOpen.data.category, lang)].filter(Boolean).join(' · ')}</span>
-                <p class="w__name">{name(appOpen)}</p>
-                <div class="w__price"><span>{t(lang, 'col.sell')}</span><b>{range(appOpen.data.sell_price, appOpen.data.sell_price_max)}</b></div>
+            <div class="app__pane app__pane--open">
+              <div class="w__open" id="app-open" aria-live="polite">
+                <span class={`w__tag ${rc(appOpen)}`} data-f="tag"><i></i><span data-f="tagtext">{[pick(appOpen.data.rarity, lang), pick(appOpen.data.category, lang)].filter(Boolean).join(' · ')}</span></span>
+                <p class="w__name" data-f="name">{name(appOpen)}</p>
+                <div class="w__price"><span>{t(lang, 'col.sell')}</span><b data-f="price">{range(appOpen.data.sell_price, appOpen.data.sell_price_max)}</b></div>
                 <dl class="w__facts">
                   <div><dt>{t(lang, 'col.category')}</dt><dd>{pick(appOpen.data.category, lang)}</dd></div>
-                  <div><dt>{t(lang, 'col.rarity')}</dt><dd>{pick(appOpen.data.rarity, lang) || '—'}</dd></div>
+                  <div><dt>{t(lang, 'col.rarity')}</dt><dd data-f="rar">{pick(appOpen.data.rarity, lang) || '—'}</dd></div>
                   <div><dt>{L('Версия', 'Version')}</dt><dd>{appOpen.data.checked_patch ?? '—'}</dd></div>
                 </dl>
-                {related.length > 0 && (
-                  <div class="w__rel"><b>{t(lang, 'item.related')}</b>
-                    <ul>{related.map((r) => <li>{name(r)}<em>{money(r.data.sell_price)}</em></li>)}</ul>
-                  </div>
-                )}
+                <div class="w__rel" data-f="relwrap" hidden={related.length === 0}><b>{t(lang, 'item.related')}</b>
+                  <ul data-f="rel">{related.map((r) => <li>{name(r)}<em>{money(r.data.sell_price)}</em></li>)}</ul>
+                </div>
               </div>
             </div>
           </div>
@@ -327,6 +334,40 @@ const desc = L(
       if (!eu || !us) return;
       function tick() { eu.textContent = fmt(nextAt(17, 'UTC') - Date.now()); us.textContent = fmt(nextAt(20, 'America/New_York') - Date.now()); }
       tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  <script is:inline type="application/json" id="app-data" set:html={JSON.stringify(appData)} />
+  <script is:inline>
+    // окно «База предметов»: выбор предмета слева меняет карточку справа (размытие 2px, 120 + 200 мс; с клавиатуры — мгновенно)
+    (function () {
+      var app = document.querySelector('[data-app]'); if (!app) return;
+      var data = JSON.parse(document.getElementById('app-data').textContent);
+      var open = document.getElementById('app-open');
+      var f = function (k) { return open.querySelector('[data-f="' + k + '"]'); };
+      var rows = app.querySelectorAll('button.w__row');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      var timer = 0;
+      function fill(o) {
+        f('tag').className = 'w__tag ' + o.rc;
+        f('tagtext').textContent = [o.rar, o.cat].filter(Boolean).join(' · ');
+        f('name').textContent = o.name;
+        f('price').textContent = o.price;
+        f('rar').textContent = o.rar || '—';
+        var ul = f('rel'); ul.textContent = '';
+        o.rel.forEach(function (r) { var li = document.createElement('li'); li.append(r[0]); var em = document.createElement('em'); em.textContent = r[1]; li.append(em); ul.append(li); });
+        f('relwrap').hidden = o.rel.length === 0;
+      }
+      rows.forEach(function (row) {
+        row.addEventListener('click', function (e) {
+          if (row.classList.contains('is-on')) return;
+          rows.forEach(function (r) { r.classList.toggle('is-on', r === row); r.setAttribute('aria-pressed', r === row ? 'true' : 'false'); });
+          var o = data[+row.dataset.i];
+          clearTimeout(timer);
+          if (e.detail === 0 || reduce.matches) { open.classList.remove('is-swapping'); fill(o); return; }
+          open.classList.add('is-swapping');
+          timer = setTimeout(function () { fill(o); open.classList.remove('is-swapping'); }, 120);
+        });
+      });
     })();
   </script>
 </Base>

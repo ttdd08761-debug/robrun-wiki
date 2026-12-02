@@ -87,3 +87,8 @@ ul.links a small { display: block; color: var(--muted); font-size: var(--t-small
 .site-foot { border-top: 1px solid var(--line); padding: var(--s-6) 0 var(--s-7); color: var(--muted); font-size: var(--t-small); }
 .site-foot__row { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
 .site-foot a { color: var(--muted); }
+
+/* отклик кнопок по Эмилю: scale(.97), 160ms, сильная ease-out (на всех страницах) */
+html:not([data-motion="off"]) .btn { transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="off"]) .btn:active { transform: none; } }

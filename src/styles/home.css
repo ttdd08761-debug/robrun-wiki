@@ -100,8 +100,40 @@
 @media (max-width: 1023px) { .close__word { font-size: calc((100vw - 96px) / 6.9); } }
 @media (max-width: 639px) { .close__word { font-size: calc((100vw - 48px) / 6.9); } }
 
-/* guides window: real links */
+/* ---- motion (Emil Kowalski's rules): custom curves, transform/opacity only, under 300ms ---- */
+:root { --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); }
+/* press feedback on every button: 0.97, 160ms */
+html:not([data-motion="off"]) .btn { transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease), transform 160ms var(--ease-out-strong); }
+html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
+/* the item window: rows are real buttons */
+button.w__row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.w__row { transition: background-color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { button.w__row:not(.is-on):hover, .guides a.w__row:hover { background: rgb(227 226 218 / .05); } }
+button.w__row:active { transform: scale(.985); transition: transform 120ms var(--ease-out-strong), background-color 150ms ease; }
+/* switching items: a short blur crossfade masks the swap (state indication) */
+#app-open { transition: opacity 200ms var(--ease-out-strong), filter 200ms var(--ease-out-strong), transform 200ms var(--ease-out-strong); }
+#app-open.is-swapping { opacity: 0; filter: blur(2px); transform: translateY(4px); transition-duration: 120ms; }
+/* hero window: one entrance per container on load, non-uniform stagger, never blocks input */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__window .w__list > * , .hero__window .w__open > * { animation: w-in 300ms var(--ease-out-strong) both; }
+  .hero__window .w__list > :nth-child(1) { animation-delay: 140ms; }
+  .hero__window .w__list > :nth-child(2) { animation-delay: 180ms; }
+  .hero__window .w__list > :nth-child(3) { animation-delay: 215ms; }
+  .hero__window .w__list > :nth-child(4) { animation-delay: 245ms; }
+  .hero__window .w__list > :nth-child(5) { animation-delay: 270ms; }
+  .hero__window .w__list > :nth-child(6) { animation-delay: 290ms; }
+  .hero__window .w__open > :nth-child(1) { animation-delay: 200ms; }
+  .hero__window .w__open > :nth-child(2) { animation-delay: 240ms; }
+  .hero__window .w__open > :nth-child(3) { animation-delay: 275ms; }
+  .hero__window .w__open > :nth-child(4) { animation-delay: 300ms; }
+  .hero__window .w__open > :nth-child(5) { animation-delay: 320ms; }
+}
+@keyframes w-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  #app-open, #app-open.is-swapping { transform: none; filter: none; }
+  html:not([data-motion="off"]) .btn:active, button.w__row:active { transform: none; }
+}
+
 .guides a.w__row { color: inherit; text-decoration: none; }
-@media (hover: hover) and (pointer: fine) { .guides a.w__row:hover { background: rgb(159 199 184 / .08); } }
 .rail__title { color: var(--ink); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .rail__title:hover { color: var(--accent); } }
