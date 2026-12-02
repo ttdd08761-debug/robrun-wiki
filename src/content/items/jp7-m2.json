@@ -1,0 +1,30 @@
+{
+  "slug": "jp7-m2",
+  "name": {
+    "ru": "JP-7 Mk2",
+    "en": "JP-7 Mk2"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 11600,
+  "sell_price_max": 17400,
+  "weapon": {
+    "damage": 15,
+    "headshot_damage": 23,
+    "rpm": 750,
+    "magazine": 25,
+    "range_m": 27,
+    "dps": 188
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/jp7_m2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

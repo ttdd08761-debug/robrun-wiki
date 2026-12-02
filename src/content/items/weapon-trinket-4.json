@@ -1,0 +1,22 @@
+{
+  "slug": "weapon-trinket-4",
+  "name": {
+    "ru": "Гироскоп",
+    "en": "Gyroscope"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 410,
+  "sell_price_max": 615,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_trinket_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

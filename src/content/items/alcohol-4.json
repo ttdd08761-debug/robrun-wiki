@@ -1,0 +1,22 @@
+{
+  "slug": "alcohol-4",
+  "name": {
+    "ru": "Бутылка Krystal Light",
+    "en": "Krystal Light Bottle"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 290,
+  "sell_price_max": 435,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/alcohol_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

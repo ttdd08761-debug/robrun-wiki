@@ -1,0 +1,30 @@
+{
+  "slug": "harris500-m3",
+  "name": {
+    "ru": "Harris 500 Mk3",
+    "en": "Harris 500 Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 1400,
+  "sell_price_max": 2100,
+  "weapon": {
+    "damage": 9,
+    "headshot_damage": 14,
+    "rpm": 120,
+    "magazine": 7,
+    "range_m": 9,
+    "dps": 18
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/harris500_m3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

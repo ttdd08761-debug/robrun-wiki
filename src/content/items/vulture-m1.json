@@ -1,0 +1,24 @@
+{
+  "slug": "vulture-m1",
+  "name": {
+    "ru": "Vulture 50 Mk1",
+    "en": "Vulture 50 Mk1"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "weapon": {
+    "damage": 36,
+    "headshot_damage": 54,
+    "rpm": 240,
+    "magazine": 7,
+    "range_m": 40,
+    "dps": 144
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vulture_m1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

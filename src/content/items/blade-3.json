@@ -1,0 +1,22 @@
+{
+  "slug": "blade-3",
+  "name": {
+    "ru": "Коллекционный нож Streamline",
+    "en": "Streamline Collectible Knife"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5008,
+  "sell_price_max": 7512,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/blade_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

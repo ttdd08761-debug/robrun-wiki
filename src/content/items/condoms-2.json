@@ -1,0 +1,22 @@
+{
+  "slug": "condoms-2",
+  "name": {
+    "ru": "Презервативы Context",
+    "en": "Context Condoms"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 200,
+  "sell_price_max": 300,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/condoms_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

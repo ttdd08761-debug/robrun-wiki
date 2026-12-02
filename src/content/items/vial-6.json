@@ -1,0 +1,22 @@
+{
+  "slug": "vial-6",
+  "name": {
+    "ru": "Лекарственная ампула",
+    "en": "Medicinal Ampule"
+  },
+  "category": {
+    "ru": "Медицина",
+    "en": "Medicine"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3136,
+  "sell_price_max": 4704,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vial_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

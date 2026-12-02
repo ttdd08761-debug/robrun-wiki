@@ -1,0 +1,22 @@
+{
+  "slug": "vial-1",
+  "name": {
+    "ru": "Флакон с витаминами",
+    "en": "Vial With Supplements"
+  },
+  "category": {
+    "ru": "Медицина",
+    "en": "Medicine"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 250,
+  "sell_price_max": 375,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vial_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

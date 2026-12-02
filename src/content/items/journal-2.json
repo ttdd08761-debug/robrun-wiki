@@ -1,0 +1,22 @@
+{
+  "slug": "journal-2",
+  "name": {
+    "ru": "Журнал AURORA MODE",
+    "en": "AURORA MODE Magazine"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 410,
+  "sell_price_max": 615,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/journal_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

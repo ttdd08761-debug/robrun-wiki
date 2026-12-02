@@ -1,0 +1,22 @@
+{
+  "slug": "graphics-card-2",
+  "name": {
+    "ru": "Видеокарта RG 7700",
+    "en": "RG 7700 Graphics Card"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 7110,
+  "sell_price_max": 10665,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/graphics_card_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

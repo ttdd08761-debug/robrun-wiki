@@ -1,0 +1,22 @@
+{
+  "slug": "vinyl-2",
+  "name": {
+    "ru": "Золотой диск",
+    "en": "Golden Disc"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 318180,
+  "sell_price_max": 477270,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vinyl_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

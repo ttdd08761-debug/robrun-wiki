@@ -1,0 +1,22 @@
+{
+  "slug": "car-device-6",
+  "name": {
+    "ru": "Премиальная магнитола",
+    "en": "Premium Car Stereo"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 25680,
+  "sell_price_max": 38520,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_device_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

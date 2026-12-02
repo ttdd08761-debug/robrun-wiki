@@ -1,0 +1,22 @@
+{
+  "slug": "car-engine-cooling-1",
+  "name": {
+    "ru": "Интеркулер",
+    "en": "Intercooler"
+  },
+  "category": {
+    "ru": "Авто-апгрейды",
+    "en": "Car upgrades"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 28800,
+  "sell_price_max": 43200,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_engine_cooling_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

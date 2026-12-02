@@ -1,0 +1,22 @@
+{
+  "slug": "perfume-3",
+  "name": {
+    "ru": "Парфюм TRIO",
+    "en": "TRIO Perfume"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 200,
+  "sell_price_max": 300,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/perfume_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

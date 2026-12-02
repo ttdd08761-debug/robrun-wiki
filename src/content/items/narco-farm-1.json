@@ -1,0 +1,22 @@
+{
+  "slug": "narco-farm-1",
+  "name": {
+    "ru": "Плантация",
+    "en": "Grow Room"
+  },
+  "category": {
+    "ru": "Постройки",
+    "en": "Buildings"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 40000,
+  "sell_price_max": 60000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/narco_farm_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

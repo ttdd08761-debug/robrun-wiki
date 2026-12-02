@@ -1,0 +1,22 @@
+{
+  "slug": "ring-2",
+  "name": {
+    "ru": "Кольцо AMINA",
+    "en": "AMINA Ring"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 344,
+  "sell_price_max": 516,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/ring_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

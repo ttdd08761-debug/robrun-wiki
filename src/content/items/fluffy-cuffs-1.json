@@ -1,0 +1,22 @@
+{
+  "slug": "fluffy-cuffs-1",
+  "name": {
+    "ru": "Меховые наручники",
+    "en": "Fluffy Handcuffs"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5776,
+  "sell_price_max": 8664,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/fluffy_cuffs_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

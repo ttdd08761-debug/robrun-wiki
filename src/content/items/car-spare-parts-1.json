@@ -1,0 +1,22 @@
+{
+  "slug": "car-spare-parts-1",
+  "name": {
+    "ru": "Автомобильные запчасти",
+    "en": "Car Parts"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 50,
+  "sell_price_max": 75,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_spare_parts_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

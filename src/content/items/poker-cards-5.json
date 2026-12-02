@@ -1,0 +1,22 @@
+{
+  "slug": "poker-cards-5",
+  "name": {
+    "ru": "Колода карт Joker's Choice",
+    "en": "Joker's Choice Deck"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 22556,
+  "sell_price_max": 33834,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/poker_cards_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

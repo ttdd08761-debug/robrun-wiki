@@ -1,0 +1,22 @@
+{
+  "slug": "vial-5",
+  "name": {
+    "ru": "Косметическая ампула",
+    "en": "Cosmetic Ampule"
+  },
+  "category": {
+    "ru": "Медицина",
+    "en": "Medicine"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 25216,
+  "sell_price_max": 37824,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vial_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

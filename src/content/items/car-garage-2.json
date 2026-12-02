@@ -1,0 +1,22 @@
+{
+  "slug": "car-garage-2",
+  "name": {
+    "ru": "Большой автогараж",
+    "en": "Large Car Garage"
+  },
+  "category": {
+    "ru": "Постройки",
+    "en": "Buildings"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 28000,
+  "sell_price_max": 42000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_garage_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "vial-3",
+  "name": {
+    "ru": "Флакон с вакциной",
+    "en": "Vial With Vaccine"
+  },
+  "category": {
+    "ru": "Медицина",
+    "en": "Medicine"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 170,
+  "sell_price_max": 255,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vial_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

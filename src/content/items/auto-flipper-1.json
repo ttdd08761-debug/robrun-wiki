@@ -1,0 +1,22 @@
+{
+  "slug": "auto-flipper-1",
+  "name": {
+    "ru": "Джеммер",
+    "en": "Jammer"
+  },
+  "category": {
+    "ru": "Инструменты",
+    "en": "Tools"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 64000,
+  "sell_price_max": 96000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/auto_flipper_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

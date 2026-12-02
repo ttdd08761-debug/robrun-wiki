@@ -1,0 +1,22 @@
+{
+  "slug": "baseball-card-6",
+  "name": {
+    "ru": "Карточка с Харли Вангером",
+    "en": "Harley Wanger Card"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 217320,
+  "sell_price_max": 325980,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/baseball_card_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "condoms-5",
+  "name": {
+    "ru": "Презервативы Playgirl",
+    "en": "Playgirl Condoms"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 22960,
+  "sell_price_max": 34440,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/condoms_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

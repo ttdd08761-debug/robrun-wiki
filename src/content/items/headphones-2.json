@@ -1,0 +1,22 @@
+{
+  "slug": "headphones-2",
+  "name": {
+    "ru": "Наушники MS MIC",
+    "en": "MS MIC Headphones"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 346,
+  "sell_price_max": 519,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/headphones_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

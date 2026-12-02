@@ -1,0 +1,22 @@
+{
+  "slug": "longhorn-wild",
+  "name": {
+    "ru": "Longhorn Wild",
+    "en": "Longhorn Wild"
+  },
+  "category": {
+    "ru": "Транспорт",
+    "en": "Vehicles"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 1800000,
+  "sell_price_max": 2700000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/longhorn_wild/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

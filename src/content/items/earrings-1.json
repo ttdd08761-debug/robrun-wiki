@@ -1,0 +1,22 @@
+{
+  "slug": "earrings-1",
+  "name": {
+    "ru": "Серьги GUDDI",
+    "en": "GUDDI Earrings"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 276,
+  "sell_price_max": 414,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/earrings_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

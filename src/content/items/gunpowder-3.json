@@ -1,0 +1,22 @@
+{
+  "slug": "gunpowder-3",
+  "name": {
+    "ru": "Очищенный пороховой набор",
+    "en": "Refined Gunpowder Kit"
+  },
+  "category": {
+    "ru": "Обслуживание оружия",
+    "en": "Weapon maintenance"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 20000,
+  "sell_price_max": 30000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/gunpowder_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "tag12-m1",
+  "name": {
+    "ru": "TAG-12K Mk1",
+    "en": "TAG-12K Mk1"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "weapon": {
+    "damage": 9,
+    "headshot_damage": 14,
+    "rpm": 240,
+    "magazine": 5,
+    "range_m": 8,
+    "dps": 36
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/tag12_m1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "headphones-5",
+  "name": {
+    "ru": "Наушники Beat Head",
+    "en": "Beat Head Headphones"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 34716,
+  "sell_price_max": 52074,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/headphones_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

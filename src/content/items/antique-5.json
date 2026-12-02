@@ -1,0 +1,22 @@
+{
+  "slug": "antique-5",
+  "name": {
+    "ru": "Деревянный тотем",
+    "en": "Wooden Totem"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 346,
+  "sell_price_max": 519,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/antique_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

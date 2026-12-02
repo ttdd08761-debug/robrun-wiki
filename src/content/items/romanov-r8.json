@@ -1,0 +1,22 @@
+{
+  "slug": "romanov-r8",
+  "name": {
+    "ru": "Romanov R8",
+    "en": "Romanov R8"
+  },
+  "category": {
+    "ru": "Транспорт",
+    "en": "Vehicles"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 4000000,
+  "sell_price_max": 6000000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/romanov_r8/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

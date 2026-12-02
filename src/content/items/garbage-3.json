@@ -1,0 +1,22 @@
+{
+  "slug": "garbage-3",
+  "name": {
+    "ru": "Сломанный ноутбук",
+    "en": "Broken Laptop"
+  },
+  "category": {
+    "ru": "Прочее",
+    "en": "Other"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 84,
+  "sell_price_max": 126,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/garbage_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "kl545-m2",
+  "name": {
+    "ru": "KL-545 Mk2",
+    "en": "KL-545 Mk2"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 2400,
+  "sell_price_max": 3600,
+  "weapon": {
+    "damage": 15,
+    "headshot_damage": 23,
+    "rpm": 600,
+    "magazine": 30,
+    "range_m": 45,
+    "dps": 150
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/kl545_m2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

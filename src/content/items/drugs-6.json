@@ -1,0 +1,22 @@
+{
+  "slug": "drugs-6",
+  "name": {
+    "ru": "Леденцы",
+    "en": "Candy"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 23246,
+  "sell_price_max": 34869,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/drugs_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

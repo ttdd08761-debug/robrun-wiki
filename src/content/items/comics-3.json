@@ -1,0 +1,22 @@
+{
+  "slug": "comics-3",
+  "name": {
+    "ru": "Комикс DIGITAL SOUL",
+    "en": "DIGITAL SOUL Comic Book"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5106,
+  "sell_price_max": 7659,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/comics_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

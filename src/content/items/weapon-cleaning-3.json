@@ -1,0 +1,22 @@
+{
+  "slug": "weapon-cleaning-3",
+  "name": {
+    "ru": "Тактический набор для чистки оружия",
+    "en": "Tactical Gun Cleaning Kit"
+  },
+  "category": {
+    "ru": "Обслуживание оружия",
+    "en": "Weapon maintenance"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 34824,
+  "sell_price_max": 52236,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_cleaning_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

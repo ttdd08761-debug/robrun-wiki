@@ -22,10 +22,16 @@ const allPatches = await getCollection('patches', (p) => p.data.lang === lang);
 
 const sections: { path: string; key: UIKey; desc: UIKey; count: number }[] = [
   { path: '/items/', key: 'nav.items', desc: 'items.desc', count: items.length },
+  {
+    path: '/weapons/',
+    key: 'nav.weapons',
+    desc: 'weapons.desc',
+    count: items.filter((i) => !!i.data.weapon?.damage).length,
+  },
   { path: '/locations/', key: 'nav.locations', desc: 'locations.desc', count: locations.length },
   { path: '/guides/', key: 'nav.guides', desc: 'guides.desc', count: allGuides.length },
   { path: '/patches/', key: 'nav.patches', desc: 'patches.desc', count: allPatches.length },
-];
+].filter((s) => s.count > 0);
 
 const slugOf = (id: string) => id.split('/').slice(1).join('/');
 

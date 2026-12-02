@@ -1,0 +1,22 @@
+{
+  "slug": "equipment-4",
+  "name": {
+    "ru": "Индивидуальный сухой паек",
+    "en": "Field Ration"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 716,
+  "sell_price_max": 1074,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/equipment_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

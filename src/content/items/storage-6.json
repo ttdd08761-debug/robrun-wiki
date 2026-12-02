@@ -1,0 +1,22 @@
+{
+  "slug": "storage-6",
+  "name": {
+    "ru": "Большая тумба",
+    "en": "Large Nightstand"
+  },
+  "category": {
+    "ru": "Дом и участок",
+    "en": "Home & plot"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 18160,
+  "sell_price_max": 27240,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/storage_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

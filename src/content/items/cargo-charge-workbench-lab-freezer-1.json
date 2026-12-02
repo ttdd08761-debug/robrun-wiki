@@ -1,0 +1,22 @@
+{
+  "slug": "cargo-charge-workbench-lab-freezer-1",
+  "name": {
+    "ru": "Промышленный фризер",
+    "en": "Industrial Freezer"
+  },
+  "category": {
+    "ru": "Грузы",
+    "en": "Cargo"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 8000,
+  "sell_price_max": 12000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/cargo_charge_workbench_lab_freezer_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "poker-cards-1",
+  "name": {
+    "ru": "Колода карт Poker Powerplay",
+    "en": "Poker Powerplay Deck"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 170,
+  "sell_price_max": 255,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/poker_cards_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

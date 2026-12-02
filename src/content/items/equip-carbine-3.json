@@ -1,0 +1,22 @@
+{
+  "slug": "equip-carbine-3",
+  "name": {
+    "ru": "Усиленный карабин",
+    "en": "Reinforced Carabiner"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 4380,
+  "sell_price_max": 6570,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/equip_carbine_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

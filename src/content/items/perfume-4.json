@@ -1,0 +1,22 @@
+{
+  "slug": "perfume-4",
+  "name": {
+    "ru": "Парфюм LACROCAS",
+    "en": "LACROCAS Perfume"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3316,
+  "sell_price_max": 4974,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/perfume_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

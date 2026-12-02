@@ -1,0 +1,22 @@
+{
+  "slug": "ring-6",
+  "name": {
+    "ru": "Кольцо PRIDE",
+    "en": "PRIDE Ring"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 34876,
+  "sell_price_max": 52314,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/ring_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

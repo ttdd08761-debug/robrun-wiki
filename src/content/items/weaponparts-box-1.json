@@ -1,0 +1,22 @@
+{
+  "slug": "weaponparts-box-1",
+  "name": {
+    "ru": "Детали для оружия",
+    "en": "Weapon Parts"
+  },
+  "category": {
+    "ru": "Обслуживание оружия",
+    "en": "Weapon maintenance"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 50,
+  "sell_price_max": 75,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weaponparts_box_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

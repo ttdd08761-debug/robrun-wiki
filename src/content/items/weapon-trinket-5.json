@@ -1,0 +1,22 @@
+{
+  "slug": "weapon-trinket-5",
+  "name": {
+    "ru": "Современный компас",
+    "en": "Modern Compass"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 490,
+  "sell_price_max": 735,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_trinket_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

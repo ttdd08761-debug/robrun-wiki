@@ -1,0 +1,30 @@
+{
+  "slug": "dp9-m1",
+  "name": {
+    "ru": "DP-9 Mk1",
+    "en": "DP-9 Mk1"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 120,
+  "sell_price_max": 180,
+  "weapon": {
+    "damage": 18,
+    "headshot_damage": 27,
+    "rpm": 333,
+    "magazine": 14,
+    "range_m": 20,
+    "dps": 100
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/dp9_m1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

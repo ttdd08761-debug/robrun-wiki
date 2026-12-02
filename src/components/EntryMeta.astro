@@ -1,5 +1,5 @@
 ---
-// Нижний блок любой записи: источник, патч проверки, дата, ссылка «нашёл ошибку».
+// Нижний блок любой записи: источник, авторство данных, патч проверки, дата, «нашёл ошибку».
 import SourceBadge from './SourceBadge.astro';
 import { t, fmtDate, type Lang } from '../i18n';
 import { SITE } from '../site.config';
@@ -8,14 +8,22 @@ interface Props {
   lang: Lang;
   source: 'game' | 'official' | 'community' | 'unconfirmed';
   sourceUrl?: string | null;
+  credit?: string | null;
   checkedPatch?: string | null;
   updated: Date;
 }
-const { lang, source, sourceUrl, checkedPatch, updated } = Astro.props;
+const { lang, source, sourceUrl, credit, checkedPatch, updated } = Astro.props;
 ---
 
 <div class="meta" data-pagefind-ignore>
-  <span>{t(lang, 'source.label')}: <SourceBadge lang={lang} source={source} url={sourceUrl} /></span>
+  <span>{t(lang, 'source.label')}: <SourceBadge lang={lang} source={source} /></span>
+  {credit && (
+    <span>
+      {t(lang, 'credit')}:{' '}
+      {sourceUrl ? <a href={sourceUrl} rel="noopener" target="_blank">{credit}</a> : credit}
+    </span>
+  )}
+  {!credit && sourceUrl && <a href={sourceUrl} rel="nofollow noopener" target="_blank">{sourceUrl}</a>}
   {checkedPatch && <span>{t(lang, 'item.checked')}: <b>{checkedPatch}</b></span>}
   <span>{t(lang, 'item.updated')}: <time datetime={updated.toISOString()}>{fmtDate(updated, lang)}</time></span>
   {SITE.discordUrl && <a href={SITE.discordUrl} rel="noopener" target="_blank">{t(lang, 'report')}</a>}

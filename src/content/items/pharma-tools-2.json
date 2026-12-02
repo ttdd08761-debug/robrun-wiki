@@ -1,0 +1,22 @@
+{
+  "slug": "pharma-tools-2",
+  "name": {
+    "ru": "Микроскоп",
+    "en": "Microscope"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 194620,
+  "sell_price_max": 291930,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/pharma_tools_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

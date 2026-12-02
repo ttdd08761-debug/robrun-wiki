@@ -1,0 +1,22 @@
+{
+  "slug": "console-3",
+  "name": {
+    "ru": "Консоль ZTX",
+    "en": "ZTX Console"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5980,
+  "sell_price_max": 8970,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/console_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

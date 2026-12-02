@@ -1,0 +1,22 @@
+{
+  "slug": "weapon-trinket-6",
+  "name": {
+    "ru": "Тактический сенсор",
+    "en": "Tactical Sensor"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5290,
+  "sell_price_max": 7935,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_trinket_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

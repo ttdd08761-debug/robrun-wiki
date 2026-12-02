@@ -1,0 +1,22 @@
+{
+  "slug": "equip-carbine-1",
+  "name": {
+    "ru": "Набор карабинов",
+    "en": "Carabiner Set"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 50,
+  "sell_price_max": 75,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/equip_carbine_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

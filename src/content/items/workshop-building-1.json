@@ -1,0 +1,22 @@
+{
+  "slug": "workshop-building-1",
+  "name": {
+    "ru": "Мастерская",
+    "en": "Workshop"
+  },
+  "category": {
+    "ru": "Постройки",
+    "en": "Buildings"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 30000,
+  "sell_price_max": 45000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/workshop_building_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

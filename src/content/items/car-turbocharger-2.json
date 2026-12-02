@@ -1,0 +1,22 @@
+{
+  "slug": "car-turbocharger-2",
+  "name": {
+    "ru": "Улучшенный турбокомплект",
+    "en": "Improved Turbo Kit"
+  },
+  "category": {
+    "ru": "Авто-апгрейды",
+    "en": "Car upgrades"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 95200,
+  "sell_price_max": 142800,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_turbocharger_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

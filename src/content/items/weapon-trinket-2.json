@@ -1,0 +1,22 @@
+{
+  "slug": "weapon-trinket-2",
+  "name": {
+    "ru": "Баллистический хронограф",
+    "en": "Ballistic Chronograph"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3566,
+  "sell_price_max": 5349,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_trinket_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

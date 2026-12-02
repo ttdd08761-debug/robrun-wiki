@@ -1,0 +1,22 @@
+{
+  "slug": "gemstone-1",
+  "name": {
+    "ru": "Бриллиант в кейсе",
+    "en": "Diamond in Case"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 200000,
+  "sell_price_max": 300000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/gemstone_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

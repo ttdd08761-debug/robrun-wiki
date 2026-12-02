@@ -1,0 +1,22 @@
+{
+  "slug": "storage-5",
+  "name": {
+    "ru": "Средняя тумба",
+    "en": "Medium Nightstand"
+  },
+  "category": {
+    "ru": "Дом и участок",
+    "en": "Home & plot"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 11680,
+  "sell_price_max": 17520,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/storage_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

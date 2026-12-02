@@ -1,0 +1,22 @@
+{
+  "slug": "car-steering-rack-2",
+  "name": {
+    "ru": "Усиленная рулевая рейка",
+    "en": "Reinforced Steering Rack"
+  },
+  "category": {
+    "ru": "Авто-апгрейды",
+    "en": "Car upgrades"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 108000,
+  "sell_price_max": 162000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_steering_rack_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "antique-4",
+  "name": {
+    "ru": "Каменная статуя девы",
+    "en": "Stone Maiden Statue"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 27420,
+  "sell_price_max": 41130,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/antique_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "helicopter-garage-1",
+  "name": {
+    "ru": "Вертолетная площадка",
+    "en": "Helipad"
+  },
+  "category": {
+    "ru": "Постройки",
+    "en": "Buildings"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 200000,
+  "sell_price_max": 300000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/helicopter_garage_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

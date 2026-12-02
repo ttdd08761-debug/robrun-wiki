@@ -1,0 +1,22 @@
+{
+  "slug": "injector-1",
+  "name": {
+    "ru": "Инъектор",
+    "en": "Injector"
+  },
+  "category": {
+    "ru": "Медицина",
+    "en": "Medicine"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 800,
+  "sell_price_max": 1200,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/injector_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

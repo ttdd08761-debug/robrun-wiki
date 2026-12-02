@@ -1,7 +1,7 @@
 # Настройки редактора /admin/ (Sveltia CMS, совместим с форматом Decap CMS)
 backend:
   name: github
-  repo: ttdd08761-debug/robrun-wiki   # <-- ЗАМЕНИ на свой логин/репозиторий
+  repo: ttdd08761-debug/robrun-wiki
   branch: main
   commit_messages:
     create: 'Добавлено: {{collection}} «{{slug}}»'
@@ -51,7 +51,20 @@ collections:
           - { label: 'RU', name: ru, widget: string, required: false }
           - { label: 'EN', name: en, widget: string, required: false }
       - { label: 'Цена покупки', name: price, widget: number, value_type: int, required: false }
-      - { label: 'Цена продажи', name: sell_price, widget: number, value_type: int, required: false }
+      - { label: 'Цена у скупщика (от)', name: sell_price, widget: number, value_type: int, required: false }
+      - { label: 'Цена у скупщика (до)', name: sell_price_max, widget: number, value_type: int, required: false }
+      - label: 'Характеристики оружия'
+        name: weapon
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: 'Урон', name: damage, widget: number, value_type: int, required: false }
+          - { label: 'Урон в голову', name: headshot_damage, widget: number, value_type: int, required: false }
+          - { label: 'Выстрелов в минуту', name: rpm, widget: number, value_type: int, required: false }
+          - { label: 'Магазин', name: magazine, widget: number, value_type: int, required: false }
+          - { label: 'Дальность полного урона, м', name: range_m, widget: number, value_type: int, required: false }
+          - { label: 'Урон в секунду', name: dps, widget: number, value_type: int, required: false }
       - label: 'Как получить'
         name: how_to_get
         widget: object
@@ -78,6 +91,7 @@ collections:
           - { label: 'Сообщество (проверено игроками)', value: community }
           - { label: 'Не подтверждено', value: unconfirmed }
       - { label: 'Ссылка на источник', name: source_url, widget: string, required: false }
+      - { label: 'Чьи данные (авторство)', name: credit, widget: string, required: false }
       - { label: 'Проверено на патче', name: checked_patch, widget: string, required: false }
       - { label: 'Дата обновления', name: updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, default: '{{now}}' }
 

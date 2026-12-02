@@ -1,0 +1,22 @@
+{
+  "slug": "room-key-1",
+  "name": {
+    "ru": "Ключ от комнаты",
+    "en": "Room Key"
+  },
+  "category": {
+    "ru": "Ключи",
+    "en": "Keys"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 2250,
+  "sell_price_max": 3375,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/room_key_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

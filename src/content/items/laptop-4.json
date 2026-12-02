@@ -1,0 +1,22 @@
+{
+  "slug": "laptop-4",
+  "name": {
+    "ru": "Ноутбук PD STATION",
+    "en": "PD STATION Laptop"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 29556,
+  "sell_price_max": 44334,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/laptop_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

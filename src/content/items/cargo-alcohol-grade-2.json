@@ -1,0 +1,22 @@
+{
+  "slug": "cargo-alcohol-grade-2",
+  "name": {
+    "ru": "Премиальный груз",
+    "en": "Premium Cargo"
+  },
+  "category": {
+    "ru": "Грузы",
+    "en": "Cargo"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 35000,
+  "sell_price_max": 43750,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/cargo_alcohol_grade_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

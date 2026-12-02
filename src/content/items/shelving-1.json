@@ -1,0 +1,22 @@
+{
+  "slug": "shelving-1",
+  "name": {
+    "ru": "Малый стеллаж",
+    "en": "Small Rack"
+  },
+  "category": {
+    "ru": "Дом и участок",
+    "en": "Home & plot"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 1400,
+  "sell_price_max": 2100,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/shelving_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

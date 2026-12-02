@@ -1,0 +1,22 @@
+{
+  "slug": "condoms-1",
+  "name": {
+    "ru": "Презервативы Burex",
+    "en": "Burex Condoms"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 230,
+  "sell_price_max": 345,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/condoms_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

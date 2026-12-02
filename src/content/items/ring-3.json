@@ -1,0 +1,22 @@
+{
+  "slug": "ring-3",
+  "name": {
+    "ru": "Кольцо GUDDI",
+    "en": "GUDDI Ring"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 4828,
+  "sell_price_max": 7242,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/ring_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

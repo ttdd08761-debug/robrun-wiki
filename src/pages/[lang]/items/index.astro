@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { t, langPaths, pick, fmtNum, type Lang } from '../../../i18n';
+import { t, langPaths, pick, fmtMoney, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
   return langPaths();
@@ -11,14 +11,14 @@ const lang = Astro.params.lang as Lang;
 const items = (await getCollection('items')).sort((a, b) =>
   pick(a.data.name, lang).localeCompare(pick(b.data.name, lang), lang),
 );
-const categories = [...new Set(items.map((i) => pick(i.data.category, lang)))].sort((a, b) =>
-  a.localeCompare(b, lang),
-);
+const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))].sort((a, b) => a.localeCompare(b, lang));
+const categories = uniq(items.map((i) => pick(i.data.category, lang)));
+const rarities = uniq(items.map((i) => pick(i.data.rarity, lang)));
 ---
 
 <Base lang={lang} title={t(lang, 'items.title')} description={t(lang, 'items.desc')} path="/items/">
   <h1>{t(lang, 'items.title')}</h1>
-  <p class="lead">{t(lang, 'items.desc')}</p>
+  <p class="lead">{t(lang, 'items.desc')} ({items.length})</p>
 
   {items.length === 0 ? (
     <p class="empty">{t(lang, 'items.empty')}</p>
@@ -30,6 +30,10 @@ const categories = [...new Set(items.map((i) => pick(i.data.category, lang)))].s
           <option value="">{t(lang, 'items.allCategories')}</option>
           {categories.map((c) => <option value={c}>{c}</option>)}
         </select>
+        <select id="rar">
+          <option value="">{t(lang, 'col.rarity')}: —</option>
+          {rarities.map((r) => <option value={r}>{r}</option>)}
+        </select>
       </div>
       <table class="list">
         <thead>
@@ -37,7 +41,6 @@ const categories = [...new Set(items.map((i) => pick(i.data.category, lang)))].s
             <th>{t(lang, 'col.name')}</th>
             <th>{t(lang, 'col.category')}</th>
             <th>{t(lang, 'col.rarity')}</th>
-            <th>{t(lang, 'col.price')}</th>
             <th>{t(lang, 'col.sell')}</th>
           </tr>
         </thead>
@@ -46,12 +49,12 @@ const categories = [...new Set(items.map((i) => pick(i.data.category, lang)))].s
             <tr
               data-name={`${i.data.name.ru} ${i.data.name.en ?? ''}`.toLowerCase()}
               data-cat={pick(i.data.category, lang)}
+              data-rar={pick(i.data.rarity, lang)}
             >
               <td><a href={`/${lang}/items/${i.id}/`}>{pick(i.data.name, lang)}</a></td>
               <td>{pick(i.data.category, lang)}</td>
               <td>{pick(i.data.rarity, lang) || '—'}</td>
-              <td class="n">{fmtNum(i.data.price, lang)}</td>
-              <td class="n">{fmtNum(i.data.sell_price, lang)}</td>
+              <td class="n">{fmtMoney(i.data.sell_price, i.data.sell_price_max, lang)}</td>
             </tr>
           ))}
         </tbody>
@@ -63,18 +66,24 @@ const categories = [...new Set(items.map((i) => pick(i.data.category, lang)))].s
     (function () {
       var q = document.getElementById('q');
       var cat = document.getElementById('cat');
+      var rar = document.getElementById('rar');
       var rows = document.querySelectorAll('#rows tr');
-      if (!q || !cat) return;
+      if (!q || !cat || !rar) return;
       function apply() {
         var s = q.value.trim().toLowerCase();
-        var c = cat.value;
         rows.forEach(function (r) {
-          var ok = (!s || r.dataset.name.indexOf(s) !== -1) && (!c || r.dataset.cat === c);
-          r.hidden = !ok;
+          r.hidden = !(
+            (!s || r.dataset.name.indexOf(s) !== -1) &&
+            (!cat.value || r.dataset.cat === cat.value) &&
+            (!rar.value || r.dataset.rar === rar.value)
+          );
         });
       }
       q.addEventListener('input', apply);
       cat.addEventListener('change', apply);
+      rar.addEventListener('change', apply);
+      var p = new URLSearchParams(location.search);
+      if (p.get('q')) { q.value = p.get('q'); apply(); }
     })();
   </script>
 </Base>

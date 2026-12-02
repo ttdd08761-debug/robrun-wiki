@@ -1,0 +1,22 @@
+{
+  "slug": "weapon-cleaning-1",
+  "name": {
+    "ru": "Набор для чистки оружия",
+    "en": "Gun Cleaning Kit"
+  },
+  "category": {
+    "ru": "Обслуживание оружия",
+    "en": "Weapon maintenance"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 370,
+  "sell_price_max": 555,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_cleaning_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

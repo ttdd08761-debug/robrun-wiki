@@ -1,0 +1,22 @@
+{
+  "slug": "graphics-card-1",
+  "name": {
+    "ru": "Видеокарта HD X900",
+    "en": "HD X900 Graphics Card"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 590,
+  "sell_price_max": 885,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/graphics_card_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

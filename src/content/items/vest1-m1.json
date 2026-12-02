@@ -1,0 +1,22 @@
+{
+  "slug": "vest1-m1",
+  "name": {
+    "ru": "Легкий бронежилет",
+    "en": "Light Body Armor"
+  },
+  "category": {
+    "ru": "Броня",
+    "en": "Armor"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 1600,
+  "sell_price_max": 2400,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vest1_m1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

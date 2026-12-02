@@ -1,0 +1,22 @@
+{
+  "slug": "safe-key-1",
+  "name": {
+    "ru": "Ключ от сейфа",
+    "en": "Safe Key"
+  },
+  "category": {
+    "ru": "Ключи",
+    "en": "Keys"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 500,
+  "sell_price_max": 750,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/safe_key_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

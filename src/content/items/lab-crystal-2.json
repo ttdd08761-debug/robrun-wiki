@@ -1,0 +1,22 @@
+{
+  "slug": "lab-crystal-2",
+  "name": {
+    "ru": "Кристаллический порошок",
+    "en": "Crystalline Powder"
+  },
+  "category": {
+    "ru": "Грузы",
+    "en": "Cargo"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 2000,
+  "sell_price_max": 3000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/lab_crystal_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "pdw90-m3",
+  "name": {
+    "ru": "PDW90 Mk3",
+    "en": "PDW90 Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 12320,
+  "sell_price_max": 18480,
+  "weapon": {
+    "damage": 13,
+    "headshot_damage": 20,
+    "rpm": 857,
+    "magazine": 50,
+    "range_m": 35,
+    "dps": 186
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/pdw90_m3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

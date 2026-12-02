@@ -1,0 +1,22 @@
+{
+  "slug": "drugs-bricket-1",
+  "name": {
+    "ru": "Брикет",
+    "en": "Brick"
+  },
+  "category": {
+    "ru": "Грузы",
+    "en": "Cargo"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 120,
+  "sell_price_max": 180,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/drugs_bricket_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

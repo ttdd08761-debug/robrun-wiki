@@ -1,0 +1,22 @@
+{
+  "slug": "pharma-tools-5",
+  "name": {
+    "ru": "Бинокуляры",
+    "en": "Dental Loupes"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 30620,
+  "sell_price_max": 45930,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/pharma_tools_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

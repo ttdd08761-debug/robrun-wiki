@@ -1,0 +1,22 @@
+{
+  "slug": "evict-plot-1",
+  "name": {
+    "ru": "Право на выселение",
+    "en": "Eviction Right"
+  },
+  "category": {
+    "ru": "Документы",
+    "en": "Documents"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 4000,
+  "sell_price_max": 6000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/evict_plot_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

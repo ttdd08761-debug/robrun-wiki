@@ -1,0 +1,22 @@
+{
+  "slug": "ring-4",
+  "name": {
+    "ru": "Кольцо SUGI",
+    "en": "SUGI Ring"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 398,
+  "sell_price_max": 597,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/ring_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

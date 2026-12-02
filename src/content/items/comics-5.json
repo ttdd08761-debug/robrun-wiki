@@ -1,0 +1,22 @@
+{
+  "slug": "comics-5",
+  "name": {
+    "ru": "Комикс MASK",
+    "en": "MASK Comic Book"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 30180,
+  "sell_price_max": 45270,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/comics_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

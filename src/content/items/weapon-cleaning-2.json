@@ -1,0 +1,22 @@
+{
+  "slug": "weapon-cleaning-2",
+  "name": {
+    "ru": "Профессиональный набор для чистки оружия",
+    "en": "Professional Gun Cleaning Kit"
+  },
+  "category": {
+    "ru": "Обслуживание оружия",
+    "en": "Weapon maintenance"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 2950,
+  "sell_price_max": 4425,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_cleaning_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "royal-j",
+  "name": {
+    "ru": "Royal J",
+    "en": "Royal J"
+  },
+  "category": {
+    "ru": "Транспорт",
+    "en": "Vehicles"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 1600000,
+  "sell_price_max": 2400000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/royal_j/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "car-ecu-2",
+  "name": {
+    "ru": "Улучшенный ECU",
+    "en": "Improved ECU"
+  },
+  "category": {
+    "ru": "Авто-апгрейды",
+    "en": "Car upgrades"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 30000,
+  "sell_price_max": 45000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_ecu_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

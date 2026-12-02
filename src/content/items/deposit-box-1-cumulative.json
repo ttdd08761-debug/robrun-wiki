@@ -1,0 +1,22 @@
+{
+  "slug": "deposit-box-1-cumulative",
+  "name": {
+    "ru": "Ключи от банковских ячеек",
+    "en": "Deposit Box Keys"
+  },
+  "category": {
+    "ru": "Кумулятивные предметы",
+    "en": "Cumulative items"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 10000,
+  "sell_price_max": 15000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/deposit_box_1_cumulative/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -25,7 +25,19 @@ const ru = {
   'col.category': 'Категория',
   'col.rarity': 'Редкость',
   'col.price': 'Цена',
-  'col.sell': 'Продажа',
+  'col.sell': 'Цена у скупщика',
+  'w.title': 'Характеристики оружия',
+  'w.damage': 'Урон',
+  'w.headshot': 'Урон в голову',
+  'w.rpm': 'Скорострельность, выстр./мин',
+  'w.magazine': 'Магазин',
+  'w.range': 'Дальность полного урона, м',
+  'w.dps': 'Урон в секунду',
+  'item.auto': 'auto',
+  credit: 'Данные',
+  'nav.weapons': 'Оружие',
+  'weapons.title': 'Сравнение оружия',
+  'weapons.desc': 'Урон, скорострельность, магазин и дальность всего оружия ROB RUN в одной таблице.',
   'item.howToGet': 'Как получить',
   'item.description': 'Описание',
   'item.checked': 'Проверено на патче',
@@ -80,7 +92,19 @@ const en: Record<keyof typeof ru, string> = {
   'col.category': 'Category',
   'col.rarity': 'Rarity',
   'col.price': 'Price',
-  'col.sell': 'Sell',
+  'col.sell': 'Fence price',
+  'w.title': 'Weapon stats',
+  'w.damage': 'Damage',
+  'w.headshot': 'Headshot damage',
+  'w.rpm': 'Fire rate, RPM',
+  'w.magazine': 'Magazine',
+  'w.range': 'Full-damage range, m',
+  'w.dps': 'Damage per second',
+  'item.auto': 'auto',
+  credit: 'Data',
+  'nav.weapons': 'Weapons',
+  'weapons.title': 'Weapon comparison',
+  'weapons.desc': 'Damage, fire rate, magazine and range for every ROB RUN weapon in one table.',
   'item.howToGet': 'How to get',
   'item.description': 'Description',
   'item.checked': 'Checked on patch',
@@ -139,6 +163,13 @@ export const fmtDate = (d: Date, lang: Lang) =>
 
 export const fmtNum = (n: number | null | undefined, lang: Lang) =>
   typeof n === 'number' ? n.toLocaleString(locale(lang)) : '—';
+
+/** Цена в долларах игры: "$1 500" или диапазон "$1 500 – 2 250". */
+export const fmtMoney = (min: number | null | undefined, max: number | null | undefined, lang: Lang) => {
+  if (typeof min !== 'number') return '—';
+  if (typeof max === 'number' && max !== min) return `$${fmtNum(min, lang)} – ${fmtNum(max, lang)}`;
+  return `$${fmtNum(min, lang)}`;
+};
 
 export const paragraphs = (text: string) =>
   text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);

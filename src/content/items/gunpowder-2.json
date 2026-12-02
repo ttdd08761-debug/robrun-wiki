@@ -1,0 +1,22 @@
+{
+  "slug": "gunpowder-2",
+  "name": {
+    "ru": "Стандартный пороховой набор",
+    "en": "Standard Gunpowder Kit"
+  },
+  "category": {
+    "ru": "Обслуживание оружия",
+    "en": "Weapon maintenance"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3600,
+  "sell_price_max": 5400,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/gunpowder_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

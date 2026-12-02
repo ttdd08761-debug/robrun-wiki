@@ -1,0 +1,22 @@
+{
+  "slug": "painkiller-1",
+  "name": {
+    "ru": "Обезболивающие",
+    "en": "Painkillers"
+  },
+  "category": {
+    "ru": "Медицина",
+    "en": "Medicine"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 200,
+  "sell_price_max": 300,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/painkiller_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

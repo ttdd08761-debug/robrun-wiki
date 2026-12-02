@@ -1,0 +1,22 @@
+{
+  "slug": "laptop-5",
+  "name": {
+    "ru": "Ноутбук MSR PRO",
+    "en": "MSR PRO Laptop"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 204256,
+  "sell_price_max": 306384,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/laptop_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

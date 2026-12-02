@@ -1,0 +1,22 @@
+{
+  "slug": "shelving-6",
+  "name": {
+    "ru": "Большой стеллаж-клетка",
+    "en": "Large Security Cabinet"
+  },
+  "category": {
+    "ru": "Дом и участок",
+    "en": "Home & plot"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 52800,
+  "sell_price_max": 79200,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/shelving_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

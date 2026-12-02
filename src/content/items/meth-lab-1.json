@@ -1,0 +1,22 @@
+{
+  "slug": "meth-lab-1",
+  "name": {
+    "ru": "Химическая лаборатория",
+    "en": "Chemical Laboratory"
+  },
+  "category": {
+    "ru": "Постройки",
+    "en": "Buildings"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 44000,
+  "sell_price_max": 66000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/meth_lab_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

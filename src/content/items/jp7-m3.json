@@ -1,0 +1,30 @@
+{
+  "slug": "jp7-m3",
+  "name": {
+    "ru": "JP-7 Mk3",
+    "en": "JP-7 Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 11600,
+  "sell_price_max": 17400,
+  "weapon": {
+    "damage": 15,
+    "headshot_damage": 23,
+    "rpm": 750,
+    "magazine": 40,
+    "range_m": 31,
+    "dps": 188
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/jp7_m3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

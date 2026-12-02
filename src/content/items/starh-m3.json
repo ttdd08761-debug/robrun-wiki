@@ -1,0 +1,30 @@
+{
+  "slug": "starh-m3",
+  "name": {
+    "ru": "STAR-H Mk3",
+    "en": "STAR-H Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 11000,
+  "sell_price_max": 16500,
+  "weapon": {
+    "damage": 21,
+    "headshot_damage": 32,
+    "rpm": 500,
+    "magazine": 40,
+    "range_m": 55,
+    "dps": 175
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/starh_m3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

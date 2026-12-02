@@ -1,0 +1,22 @@
+{
+  "slug": "blade-2",
+  "name": {
+    "ru": "Коллекционный нож Aeron",
+    "en": "Aeron Collectible Knife"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 590,
+  "sell_price_max": 885,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/blade_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

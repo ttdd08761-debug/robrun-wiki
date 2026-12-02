@@ -1,0 +1,22 @@
+{
+  "slug": "toaster-1",
+  "name": {
+    "ru": "Тостер Goodhouse",
+    "en": "Goodhouse Toaster"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 198,
+  "sell_price_max": 297,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/toaster_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

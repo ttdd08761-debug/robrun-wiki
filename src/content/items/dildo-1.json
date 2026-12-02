@@ -1,0 +1,22 @@
+{
+  "slug": "dildo-1",
+  "name": {
+    "ru": "Экзотический инструмент",
+    "en": "Exotic Tool"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 39976,
+  "sell_price_max": 59964,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/dildo_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "royal-e",
+  "name": {
+    "ru": "Royal E",
+    "en": "Royal E"
+  },
+  "category": {
+    "ru": "Транспорт",
+    "en": "Vehicles"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 400000,
+  "sell_price_max": 600000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/royal_e/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

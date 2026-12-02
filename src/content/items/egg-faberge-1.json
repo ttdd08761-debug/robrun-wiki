@@ -1,0 +1,22 @@
+{
+  "slug": "egg-faberge-1",
+  "name": {
+    "ru": "BIG EGG #53",
+    "en": "BIG EGG #53"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 550000,
+  "sell_price_max": 825000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/egg_faberge_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

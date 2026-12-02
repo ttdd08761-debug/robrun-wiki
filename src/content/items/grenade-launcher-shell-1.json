@@ -1,0 +1,22 @@
+{
+  "slug": "grenade-launcher-shell-1",
+  "name": {
+    "ru": "Снаряд для гранатомета",
+    "en": "Grenade Launcher Shell"
+  },
+  "category": {
+    "ru": "Патроны",
+    "en": "Ammo"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 104000,
+  "sell_price_max": 156000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/grenade_launcher_shell_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

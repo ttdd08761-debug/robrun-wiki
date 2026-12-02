@@ -1,0 +1,24 @@
+{
+  "slug": "weapon-drm14-mk3",
+  "name": {
+    "ru": "DRM-14 Mk3",
+    "en": "DRM-14 Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "weapon": {
+    "damage": 34,
+    "headshot_damage": 51,
+    "rpm": 240,
+    "magazine": 20,
+    "range_m": 100,
+    "dps": 136
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_drm14_mk3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

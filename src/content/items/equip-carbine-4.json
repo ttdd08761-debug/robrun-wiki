@@ -1,0 +1,22 @@
+{
+  "slug": "equip-carbine-4",
+  "name": {
+    "ru": "Тактический карабин",
+    "en": "Tactical Carabiner"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 23200,
+  "sell_price_max": 34800,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/equip_carbine_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

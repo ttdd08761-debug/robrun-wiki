@@ -1,0 +1,22 @@
+{
+  "slug": "equipment-8",
+  "name": {
+    "ru": "Тактический бинокль",
+    "en": "Tactical Binoculars"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3540,
+  "sell_price_max": 5310,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/equipment_8/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

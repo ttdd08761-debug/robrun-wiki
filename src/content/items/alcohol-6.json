@@ -1,0 +1,22 @@
+{
+  "slug": "alcohol-6",
+  "name": {
+    "ru": "Бутылка Eclipse",
+    "en": "Eclipse Bottle"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5116,
+  "sell_price_max": 7674,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/alcohol_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

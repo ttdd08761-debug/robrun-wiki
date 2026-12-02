@@ -1,0 +1,22 @@
+{
+  "slug": "antique-2",
+  "name": {
+    "ru": "Золотая статуя кошки",
+    "en": "Golden Cat Statue"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 4666,
+  "sell_price_max": 6999,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/antique_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

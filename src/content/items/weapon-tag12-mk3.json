@@ -1,0 +1,24 @@
+{
+  "slug": "weapon-tag12-mk3",
+  "name": {
+    "ru": "TAG-12K Mk3",
+    "en": "TAG-12K Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "weapon": {
+    "damage": 9,
+    "headshot_damage": 14,
+    "rpm": 240,
+    "magazine": 8,
+    "range_m": 10,
+    "dps": 36
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_tag12_mk3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

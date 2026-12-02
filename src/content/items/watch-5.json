@@ -1,0 +1,22 @@
+{
+  "slug": "watch-5",
+  "name": {
+    "ru": "Часы POLEX",
+    "en": "POLEX Watch"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 32842,
+  "sell_price_max": 49263,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/watch_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

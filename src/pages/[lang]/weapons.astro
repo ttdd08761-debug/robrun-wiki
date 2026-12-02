@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { t, langPaths, pick, fmtMoney, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+const weapons = (await getCollection('items', (i) => !!i.data.weapon?.damage)).sort(
+  (a, b) => (b.data.weapon?.dps ?? 0) - (a.data.weapon?.dps ?? 0),
+);
+const cols = [
+  ['w.damage', 'damage'],
+  ['w.headshot', 'headshot_damage'],
+  ['w.rpm', 'rpm'],
+  ['w.magazine', 'magazine'],
+  ['w.range', 'range_m'],
+  ['w.dps', 'dps'],
+] as const;
+---
+
+<Base lang={lang} title={t(lang, 'weapons.title')} description={t(lang, 'weapons.desc')} path="/weapons/">
+  <h1>{t(lang, 'weapons.title')}</h1>
+  <p class="lead">{t(lang, 'weapons.desc')}</p>
+
+  <table class="list sortable" id="wt">
+    <thead>
+      <tr>
+        <th data-k="s">{t(lang, 'col.name')}</th>
+        {cols.map(([k]) => <th data-k="n">{t(lang, k)}</th>)}
+        <th data-k="n">{t(lang, 'col.sell')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {weapons.map((i) => (
+        <tr>
+          <td data-v={pick(i.data.name, lang)}><a href={`/${lang}/items/${i.id}/`}>{pick(i.data.name, lang)}</a></td>
+          {cols.map(([, f]) => <td class="n" data-v={i.data.weapon?.[f] ?? ''}>{i.data.weapon?.[f] ?? '—'}</td>)}
+          <td class="n" data-v={i.data.sell_price ?? ''}>{fmtMoney(i.data.sell_price, i.data.sell_price_max, lang)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <script is:inline>
+    (function () {
+      var tbl = document.getElementById('wt');
+      if (!tbl) return;
+      var ths = tbl.querySelectorAll('th');
+      ths.forEach(function (th, idx) {
+        th.style.cursor = 'pointer';
+        th.title = '↕';
+        var asc = false;
+        th.addEventListener('click', function () {
+          asc = !asc;
+          var num = th.dataset.k === 'n';
+          var rows = Array.prototype.slice.call(tbl.tBodies[0].rows);
+          rows.sort(function (a, b) {
+            var x = a.cells[idx].dataset.v, y = b.cells[idx].dataset.v;
+            if (num) { x = x === '' ? -1 : +x; y = y === '' ? -1 : +y; return asc ? x - y : y - x; }
+            return asc ? x.localeCompare(y) : y.localeCompare(x);
+          });
+          rows.forEach(function (r) { tbl.tBodies[0].appendChild(r); });
+        });
+      });
+    })();
+  </script>
+</Base>

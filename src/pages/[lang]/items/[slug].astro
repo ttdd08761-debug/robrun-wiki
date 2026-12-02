@@ -2,28 +2,54 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import EntryMeta from '../../../components/EntryMeta.astro';
-import { LANGS, t, pick, pickList, fmtNum, paragraphs, type Lang } from '../../../i18n';
+import { LANGS, t, pick, pickList, fmtNum, fmtMoney, paragraphs, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
   const items = await getCollection('items');
-  return LANGS.flatMap((lang) => items.map((item) => ({ params: { lang, slug: item.id }, props: { item } })));
+  return LANGS.flatMap((lang) =>
+    items.map((item) => ({
+      params: { lang, slug: item.id },
+      props: {
+        item,
+        related: items
+          .filter((o) => o.id !== item.id && o.data.category.ru === item.data.category.ru)
+          .slice(0, 12),
+      },
+    })),
+  );
 }
 
 interface Props {
   item: CollectionEntry<'items'>;
+  related: CollectionEntry<'items'>[];
 }
 
 const lang = Astro.params.lang as Lang;
-const { item } = Astro.props;
+const { item, related } = Astro.props;
 const d = item.data;
 const name = pick(d.name, lang);
 const desc = pick(d.description, lang);
 const how = pickList(d.how_to_get, lang);
 const rarity = pick(d.rarity, lang);
 const category = pick(d.category, lang);
+const sell = typeof d.sell_price === 'number' ? fmtMoney(d.sell_price, d.sell_price_max, lang) : '';
+const w = d.weapon;
 
-const metaDesc =
-  (desc ? desc.slice(0, 150) : `${name} — ${category}`) + (lang === 'ru' ? ' | ROB RUN Вики' : ' | ROB RUN Wiki');
+// Короткое описание, собранное из данных: уникальный текст для каждой страницы.
+const auto =
+  lang === 'ru'
+    ? [
+        `${name} — предмет категории «${category}»${rarity ? `, редкость «${rarity}»` : ''} в ROB RUN.`,
+        sell ? `Скупщик платит за него ${sell}.` : '',
+        w?.damage ? `Урон ${w.damage} (в голову ${w.headshot_damage ?? '—'}), ${w.rpm ?? '—'} выстр./мин, магазин ${w.magazine ?? '—'}.` : '',
+      ].filter(Boolean).join(' ')
+    : [
+        `${name} is a ROB RUN item in the “${category}” category${rarity ? ` with ${rarity} rarity` : ''}.`,
+        sell ? `The fence pays ${sell} for it.` : '',
+        w?.damage ? `Damage ${w.damage} (headshot ${w.headshot_damage ?? '—'}), ${w.rpm ?? '—'} RPM, ${w.magazine ?? '—'}-round magazine.` : '',
+      ].filter(Boolean).join(' ');
+
+const metaDesc = (desc || auto).slice(0, 160);
 
 const base = Astro.site!;
 const jsonLd = {
@@ -45,6 +71,7 @@ const jsonLd = {
 
   <div class="entry">
     <div class="prose">
+      <p>{auto}</p>
       {desc && (
         <>
           <h2>{t(lang, 'item.description')}</h2>
@@ -57,6 +84,32 @@ const jsonLd = {
           <ul>{how.map((h) => <li>{h}</li>)}</ul>
         </>
       )}
+      {w && (
+        <>
+          <h2>{t(lang, 'w.title')}</h2>
+          <table>
+            <tbody>
+              <tr><td>{t(lang, 'w.damage')}</td><td>{fmtNum(w.damage, lang)}</td></tr>
+              <tr><td>{t(lang, 'w.headshot')}</td><td>{fmtNum(w.headshot_damage, lang)}</td></tr>
+              <tr><td>{t(lang, 'w.rpm')}</td><td>{fmtNum(w.rpm, lang)}</td></tr>
+              <tr><td>{t(lang, 'w.magazine')}</td><td>{fmtNum(w.magazine, lang)}</td></tr>
+              <tr><td>{t(lang, 'w.range')}</td><td>{fmtNum(w.range_m, lang)}</td></tr>
+              <tr><td>{t(lang, 'w.dps')}</td><td>{fmtNum(w.dps, lang)}</td></tr>
+            </tbody>
+          </table>
+          <p><a href={`/${lang}/weapons/`}>{t(lang, 'weapons.title')} →</a></p>
+        </>
+      )}
+      {related.length > 0 && (
+        <div data-pagefind-ignore>
+          <h2>{category}</h2>
+          <ul>
+            {related.map((r) => (
+              <li><a href={`/${lang}/items/${r.id}/`}>{pick(r.data.name, lang)}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
 
     <aside class="infobox">
@@ -64,11 +117,20 @@ const jsonLd = {
       <dl>
         <dt>{t(lang, 'col.category')}</dt><dd>{category}</dd>
         {rarity && (<><dt>{t(lang, 'col.rarity')}</dt><dd>{rarity}</dd></>)}
-        {typeof d.price === 'number' && (<><dt>{t(lang, 'col.price')}</dt><dd>{fmtNum(d.price, lang)}</dd></>)}
-        {typeof d.sell_price === 'number' && (<><dt>{t(lang, 'col.sell')}</dt><dd>{fmtNum(d.sell_price, lang)}</dd></>)}
+        {typeof d.price === 'number' && (<><dt>{t(lang, 'col.price')}</dt><dd>{fmtMoney(d.price, null, lang)}</dd></>)}
+        {sell && (<><dt>{t(lang, 'col.sell')}</dt><dd>{sell}</dd></>)}
+        {w?.damage && (<><dt>{t(lang, 'w.damage')}</dt><dd>{w.damage}</dd></>)}
+        {w?.dps && (<><dt>{t(lang, 'w.dps')}</dt><dd>{w.dps}</dd></>)}
       </dl>
     </aside>
   </div>
 
-  <EntryMeta lang={lang} source={d.source} sourceUrl={d.source_url} checkedPatch={d.checked_patch} updated={d.updated} />
+  <EntryMeta
+    lang={lang}
+    source={d.source}
+    sourceUrl={d.source_url}
+    credit={d.credit}
+    checkedPatch={d.checked_patch}
+    updated={d.updated}
+  />
 </Base>

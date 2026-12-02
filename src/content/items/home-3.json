@@ -1,0 +1,22 @@
+{
+  "slug": "home-3",
+  "name": {
+    "ru": "Особняк",
+    "en": "Mansion"
+  },
+  "category": {
+    "ru": "Дом и участок",
+    "en": "Home & plot"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 600000,
+  "sell_price_max": 900000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/home_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

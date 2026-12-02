@@ -1,0 +1,30 @@
+{
+  "slug": "ordr12-m2",
+  "name": {
+    "ru": "ORDR-12 Mk2",
+    "en": "ORDR-12 Mk2"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 11200,
+  "sell_price_max": 16800,
+  "weapon": {
+    "damage": 9,
+    "headshot_damage": 14,
+    "rpm": 171,
+    "magazine": 6,
+    "range_m": 7,
+    "dps": 26
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/ordr12_m2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

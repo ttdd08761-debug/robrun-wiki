@@ -1,0 +1,22 @@
+{
+  "slug": "car-cargo-1",
+  "name": {
+    "ru": "Багажный каркас",
+    "en": "Cargo Rack"
+  },
+  "category": {
+    "ru": "Авто-апгрейды",
+    "en": "Car upgrades"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 34600,
+  "sell_price_max": 51900,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_cargo_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

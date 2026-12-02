@@ -1,0 +1,22 @@
+{
+  "slug": "cigar-3",
+  "name": {
+    "ru": "Сигареты KeKe",
+    "en": "KeKe Cigarettes"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 230,
+  "sell_price_max": 345,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/cigar_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

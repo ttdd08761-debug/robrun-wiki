@@ -1,0 +1,24 @@
+{
+  "slug": "weapon-dp9-mk2",
+  "name": {
+    "ru": "DP-9 Mk2",
+    "en": "DP-9 Mk2"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "weapon": {
+    "damage": 18,
+    "headshot_damage": 27,
+    "rpm": 333,
+    "magazine": 14,
+    "range_m": 20,
+    "dps": 100
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/weapon_dp9_mk2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

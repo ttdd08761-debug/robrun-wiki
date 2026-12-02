@@ -1,0 +1,22 @@
+{
+  "slug": "vest5-m1",
+  "name": {
+    "ru": "Бронежилет \"Бастион\"",
+    "en": "Bastion Body Armor"
+  },
+  "category": {
+    "ru": "Броня",
+    "en": "Armor"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 140000,
+  "sell_price_max": 210000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vest5_m1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

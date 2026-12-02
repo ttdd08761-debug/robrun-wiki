@@ -1,0 +1,22 @@
+{
+  "slug": "blade-5",
+  "name": {
+    "ru": "Коллекционный нож Nightfall",
+    "en": "Nightfall Collectible Knife"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 27784,
+  "sell_price_max": 41676,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/blade_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

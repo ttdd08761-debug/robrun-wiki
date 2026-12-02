@@ -1,0 +1,22 @@
+{
+  "slug": "car-police-radio-1",
+  "name": {
+    "ru": "Полицейское радио",
+    "en": "Police Radio"
+  },
+  "category": {
+    "ru": "Инструменты",
+    "en": "Tools"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 120000,
+  "sell_price_max": 180000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_police_radio_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

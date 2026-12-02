@@ -1,0 +1,22 @@
+{
+  "slug": "personal-alarm-1",
+  "name": {
+    "ru": "Система охраны",
+    "en": "Alarm System"
+  },
+  "category": {
+    "ru": "Защита",
+    "en": "Security"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 24000,
+  "sell_price_max": 36000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/personal_alarm_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

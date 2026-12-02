@@ -1,0 +1,22 @@
+{
+  "slug": "toy-4",
+  "name": {
+    "ru": "Игрушка CollectiToy #4",
+    "en": "CollectiToy #4 Figure"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 4196,
+  "sell_price_max": 6294,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/toy_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

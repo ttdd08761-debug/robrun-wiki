@@ -1,0 +1,22 @@
+{
+  "slug": "baseball-card-2",
+  "name": {
+    "ru": "Карточка с Дэймоном Стриклендом",
+    "en": "Damon Strickland Card"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 210,
+  "sell_price_max": 315,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/baseball_card_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

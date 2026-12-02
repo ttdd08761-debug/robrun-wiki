@@ -1,0 +1,30 @@
+{
+  "slug": "lbr44-m1",
+  "name": {
+    "ru": "LBR-44 Mk1",
+    "en": "LBR-44 Mk1"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 8000,
+  "sell_price_max": 12000,
+  "weapon": {
+    "damage": 34,
+    "headshot_damage": 51,
+    "rpm": 200,
+    "magazine": 6,
+    "range_m": 35,
+    "dps": 113
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/lbr44_m1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

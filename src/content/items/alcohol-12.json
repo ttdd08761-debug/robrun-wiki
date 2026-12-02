@@ -1,0 +1,22 @@
+{
+  "slug": "alcohol-12",
+  "name": {
+    "ru": "Бутылка Krystal Authority",
+    "en": "Krystal Authority Bottle"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 23960,
+  "sell_price_max": 35940,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/alcohol_12/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

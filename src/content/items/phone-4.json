@@ -1,0 +1,22 @@
+{
+  "slug": "phone-4",
+  "name": {
+    "ru": "Смартфон Flip Ring",
+    "en": "Flip Ring Smartphone"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 2696,
+  "sell_price_max": 4044,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/phone_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

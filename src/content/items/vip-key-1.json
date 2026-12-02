@@ -1,0 +1,22 @@
+{
+  "slug": "vip-key-1",
+  "name": {
+    "ru": "Ключ-карта",
+    "en": "Keycard"
+  },
+  "category": {
+    "ru": "Ключи",
+    "en": "Keys"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 5620,
+  "sell_price_max": 8430,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/vip_key_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

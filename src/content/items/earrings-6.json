@@ -1,0 +1,22 @@
+{
+  "slug": "earrings-6",
+  "name": {
+    "ru": "Серьги MEKASSI",
+    "en": "MEKASSI Earrings"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5790,
+  "sell_price_max": 8685,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/earrings_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

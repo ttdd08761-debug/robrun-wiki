@@ -27,11 +27,26 @@ const items = defineCollection({
     rarity: textOpt.nullish(),
     price: z.number().nullish(),
     sell_price: z.number().nullish(),
+    // верхняя граница цены у скупщика (если цена — диапазон)
+    sell_price_max: z.number().nullish(),
+    // характеристики оружия
+    weapon: z
+      .object({
+        damage: z.number().nullish(),
+        headshot_damage: z.number().nullish(),
+        rpm: z.number().nullish(),
+        magazine: z.number().nullish(),
+        range_m: z.number().nullish(),
+        dps: z.number().nullish(),
+      })
+      .nullish(),
     how_to_get: list.nullish(),
     description: textOpt.nullish(),
     image: z.string().nullish(),
     source,
     source_url: z.string().nullish(),
+    // чьи это данные (для указания авторства по условиям лицензии)
+    credit: z.string().nullish(),
     checked_patch: z.string().nullish(),
     updated: z.coerce.date(),
   }),

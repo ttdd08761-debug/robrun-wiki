@@ -1,0 +1,30 @@
+{
+  "slug": "drm14-m1",
+  "name": {
+    "ru": "DRM-14 Mk1",
+    "en": "DRM-14 Mk1"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 41400,
+  "sell_price_max": 62100,
+  "weapon": {
+    "damage": 34,
+    "headshot_damage": 51,
+    "rpm": 240,
+    "magazine": 10,
+    "range_m": 95,
+    "dps": 136
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/drm14_m1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

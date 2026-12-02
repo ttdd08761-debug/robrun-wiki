@@ -1,0 +1,22 @@
+{
+  "slug": "lighter-4",
+  "name": {
+    "ru": "Зажигалка Clipper",
+    "en": "Clipper Lighter"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3176,
+  "sell_price_max": 4764,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/lighter_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

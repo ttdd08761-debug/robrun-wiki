@@ -1,0 +1,22 @@
+{
+  "slug": "equipment-3",
+  "name": {
+    "ru": "Тепловизор",
+    "en": "Thermal Imager"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3360,
+  "sell_price_max": 5040,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/equipment_3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

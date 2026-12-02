@@ -1,0 +1,22 @@
+{
+  "slug": "gun-grease-2",
+  "name": {
+    "ru": "Профессиональная оружейная смазка",
+    "en": "Professional Gun Grease"
+  },
+  "category": {
+    "ru": "Обслуживание оружия",
+    "en": "Weapon maintenance"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 3588,
+  "sell_price_max": 5382,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/gun_grease_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

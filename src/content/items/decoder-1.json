@@ -1,0 +1,22 @@
+{
+  "slug": "decoder-1",
+  "name": {
+    "ru": "Декодер",
+    "en": "Decoder"
+  },
+  "category": {
+    "ru": "Лаборатория",
+    "en": "Laboratory"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 1000,
+  "sell_price_max": 1500,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/decoder_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

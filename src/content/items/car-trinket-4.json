@@ -1,0 +1,22 @@
+{
+  "slug": "car-trinket-4",
+  "name": {
+    "ru": "Брелок гонщика",
+    "en": "Racer Keychain"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 2200,
+  "sell_price_max": 3300,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_trinket_4/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

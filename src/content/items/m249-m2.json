@@ -1,0 +1,24 @@
+{
+  "slug": "m249-m2",
+  "name": {
+    "ru": "LM 249 Mk2",
+    "en": "LM 249 Mk2"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "weapon": {
+    "damage": 18,
+    "headshot_damage": 27,
+    "rpm": 706,
+    "magazine": 200,
+    "range_m": 75,
+    "dps": 212
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/m249_m2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

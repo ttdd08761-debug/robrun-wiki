@@ -1,0 +1,22 @@
+{
+  "slug": "burner-2",
+  "name": {
+    "ru": "Полевая горелка",
+    "en": "Field Stove"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 5220,
+  "sell_price_max": 7830,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/burner_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

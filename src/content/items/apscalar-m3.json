@@ -1,0 +1,30 @@
+{
+  "slug": "apscalar-m3",
+  "name": {
+    "ru": "AP Scalar Mk3",
+    "en": "AP Scalar Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 46000,
+  "sell_price_max": 69000,
+  "weapon": {
+    "damage": 14,
+    "headshot_damage": 21,
+    "rpm": 1000,
+    "magazine": 45,
+    "range_m": 34,
+    "dps": 233
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/apscalar_m3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

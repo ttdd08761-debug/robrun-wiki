@@ -1,0 +1,22 @@
+{
+  "slug": "collection-table",
+  "name": {
+    "ru": "Стол для коллекций",
+    "en": "Collection Table"
+  },
+  "category": {
+    "ru": "Постройки",
+    "en": "Buildings"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 6000,
+  "sell_price_max": 9000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/collection_table/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

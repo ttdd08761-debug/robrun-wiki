@@ -1,0 +1,22 @@
+{
+  "slug": "ring-7",
+  "name": {
+    "ru": "Кольцо WISH",
+    "en": "WISH Ring"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Экзотический",
+    "en": "Exotic"
+  },
+  "sell_price": 320616,
+  "sell_price_max": 480924,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/ring_7/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

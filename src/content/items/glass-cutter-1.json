@@ -1,0 +1,22 @@
+{
+  "slug": "glass-cutter-1",
+  "name": {
+    "ru": "Стеклорез",
+    "en": "Glass Cutter"
+  },
+  "category": {
+    "ru": "Инструменты взлома",
+    "en": "Breaking tools"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 20000,
+  "sell_price_max": 30000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/glass_cutter_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "earrings-2",
+  "name": {
+    "ru": "Серьги AMINA",
+    "en": "AMINA Earrings"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 33840,
+  "sell_price_max": 50760,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/earrings_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

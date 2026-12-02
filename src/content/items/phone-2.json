@@ -1,0 +1,22 @@
+{
+  "slug": "phone-2",
+  "name": {
+    "ru": "Смартфон D-MAX",
+    "en": "D-MAX Smartphone"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 190,
+  "sell_price_max": 285,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/phone_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "jewelry-pouch-1",
+  "name": {
+    "ru": "Бижутерия",
+    "en": "Costume Jewelry"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Обычный",
+    "en": "Common"
+  },
+  "sell_price": 150,
+  "sell_price_max": 225,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/jewelry_pouch_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "plot-sale-2",
+  "name": {
+    "ru": "Документ на участок",
+    "en": "Land Plot Title"
+  },
+  "category": {
+    "ru": "Документы",
+    "en": "Documents"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 320000,
+  "sell_price_max": 480000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/plot_sale_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "mc10-m3",
+  "name": {
+    "ru": "MC-10 Mk3",
+    "en": "MC-10 Mk3"
+  },
+  "category": {
+    "ru": "Оружие",
+    "en": "Weapons"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 1400,
+  "sell_price_max": 2100,
+  "weapon": {
+    "damage": 12,
+    "headshot_damage": 18,
+    "rpm": 667,
+    "magazine": 40,
+    "range_m": 29,
+    "dps": 133
+  },
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/mc10_m3/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "alcohol-2",
+  "name": {
+    "ru": "Бутылка Happy Forester",
+    "en": "Happy Forester Bottle"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Эпический",
+    "en": "Epic"
+  },
+  "sell_price": 4590,
+  "sell_price_max": 6885,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/alcohol_2/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "equipment-6",
+  "name": {
+    "ru": "Бронежилет для собаки",
+    "en": "K9 Body Armor"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 52156,
+  "sell_price_max": 78234,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/equipment_6/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "usb-1-cumulative",
+  "name": {
+    "ru": "USB-взломщик",
+    "en": "USB Hacking Tool"
+  },
+  "category": {
+    "ru": "Кумулятивные предметы",
+    "en": "Cumulative items"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 5000,
+  "sell_price_max": 7500,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/usb_1_cumulative/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

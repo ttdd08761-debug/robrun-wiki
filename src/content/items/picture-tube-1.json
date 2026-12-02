@@ -1,0 +1,22 @@
+{
+  "slug": "picture-tube-1",
+  "name": {
+    "ru": "Картина",
+    "en": "Painting"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 360,
+  "sell_price_max": 540,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/picture_tube_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

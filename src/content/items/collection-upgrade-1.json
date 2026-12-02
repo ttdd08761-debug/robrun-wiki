@@ -1,0 +1,22 @@
+{
+  "slug": "collection-upgrade-1",
+  "name": {
+    "ru": "Дополнительная коллекция",
+    "en": "Additional Collection"
+  },
+  "category": {
+    "ru": "Постройки",
+    "en": "Buildings"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 13600,
+  "sell_price_max": 20400,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/collection_upgrade_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

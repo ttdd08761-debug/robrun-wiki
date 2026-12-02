@@ -1,0 +1,22 @@
+{
+  "slug": "location-alarm-1",
+  "name": {
+    "ru": "Система охраны",
+    "en": "Alarm System"
+  },
+  "category": {
+    "ru": "Защита",
+    "en": "Security"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 12000,
+  "sell_price_max": 18000,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/location_alarm_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "toy-5",
+  "name": {
+    "ru": "CollectiToy x TA",
+    "en": "CollectiToy x TA"
+  },
+  "category": {
+    "ru": "Ценности (краденое)",
+    "en": "Valuables (stolen goods)"
+  },
+  "rarity": {
+    "ru": "Легендарный",
+    "en": "Legendary"
+  },
+  "sell_price": 33896,
+  "sell_price_max": 50844,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/toy_5/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}

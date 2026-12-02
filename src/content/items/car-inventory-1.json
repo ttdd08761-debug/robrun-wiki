@@ -1,0 +1,22 @@
+{
+  "slug": "car-inventory-1",
+  "name": {
+    "ru": "Багажные сумки",
+    "en": "Trunk Bags"
+  },
+  "category": {
+    "ru": "Авто-апгрейды",
+    "en": "Car upgrades"
+  },
+  "rarity": {
+    "ru": "Необычный",
+    "en": "Uncommon"
+  },
+  "sell_price": 480,
+  "sell_price_max": 720,
+  "source": "game",
+  "source_url": "https://robrunwiki.com/items/car_inventory_1/",
+  "credit": "ROB RUN Wiki (robrunwiki.com)",
+  "checked_patch": "0.7.0",
+  "updated": "2026-12-02"
+}
