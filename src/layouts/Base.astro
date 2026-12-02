@@ -1,0 +1,125 @@
+---
+import '../styles/global.css';
+import { LANGS, t, type Lang, type UIKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** путь без префикса языка, например "/items/" */
+  path: string;
+  /** на каких языках существует эта страница (для hreflang и переключателя) */
+  alternates?: readonly Lang[];
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description = t(lang, 'site.tagline'),
+  path,
+  alternates = LANGS,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const site = Astro.site!;
+const url = (l: Lang) => new URL(`/${l}${path}`, site).toString();
+const fullTitle =
+  path === '/' ? `${t(lang, 'site.name')} — ${t(lang, 'site.tagline')}` : `${title} — ${t(lang, 'site.name')}`;
+
+const nav: [string, UIKey][] = [
+  ['/', 'nav.home'],
+  ['/items/', 'nav.items'],
+  ['/locations/', 'nav.locations'],
+  ['/guides/', 'nav.guides'],
+  ['/patches/', 'nav.patches'],
+  ['/search/', 'nav.search'],
+];
+const current = Astro.url.pathname;
+const isActive = (p: string) =>
+  p === '/' ? current === `/${lang}/` : current.startsWith(`/${lang}${p}`);
+const numLocale = lang === 'ru' ? 'ru-RU' : 'en-US';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url(lang)} />
+    {alternates.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+    {alternates.includes('ru') && <link rel="alternate" hreflang="x-default" href={url('ru')} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t(lang, 'site.name')} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta name="theme-color" content="#111214" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="logo" href={`/${lang}/`}>{t(lang, 'site.name')}</a>
+        <nav class="nav">
+          {nav.map(([p, k]) => (
+            <a href={`/${lang}${p}`} aria-current={isActive(p) ? 'page' : undefined}>
+              {t(lang, k)}
+            </a>
+          ))}
+        </nav>
+        <span class="online" id="online" hidden>
+          <span class="dot"></span>{t(lang, 'online')}: <b>—</b>
+        </span>
+        <span class="langs">
+          {LANGS.map((l) => (
+            <a
+              href={alternates.includes(l) ? `/${l}${path}` : `/${l}/`}
+              hreflang={l}
+              class={l === lang ? 'active' : undefined}
+            >
+              {l.toUpperCase()}
+            </a>
+          ))}
+        </span>
+      </div>
+    </header>
+
+    <main class="wrap" data-pagefind-body>
+      <slot />
+    </main>
+
+    <footer class="wrap foot">
+      <p>{t(lang, 'footer.disclaimer')}</p>
+    </footer>
+
+    <script is:inline define:vars={{ numLocale }}>
+      // Живой онлайн из Steam через /api/online (Cloudflare Pages Function).
+      // Локально (npm run dev) функции нет — счётчик просто остаётся скрытым.
+      (function () {
+        var el = document.getElementById('online');
+        if (!el) return;
+        function upd() {
+          fetch('/api/online')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+              if (!j || typeof j.count !== 'number') return;
+              el.querySelector('b').textContent = j.count.toLocaleString(numLocale);
+              el.hidden = false;
+            })
+            .catch(function () {});
+        }
+        upd();
+        setInterval(upd, 120000);
+      })();
+    </script>
+  </body>
+</html>

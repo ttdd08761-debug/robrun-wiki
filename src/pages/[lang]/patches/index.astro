@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { t, langPaths, fmtDate, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+const patches = (await getCollection('patches', (p) => p.data.lang === lang)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const rendered = await Promise.all(
+  patches.map(async (p) => ({ p, Content: (await render(p)).Content, anchor: p.id.split('/').slice(1).join('/') })),
+);
+---
+
+<Base lang={lang} title={t(lang, 'patches.title')} description={t(lang, 'patches.desc')} path="/patches/">
+  <h1>{t(lang, 'patches.title')}</h1>
+  <p class="lead">{t(lang, 'patches.desc')}</p>
+
+  {rendered.length === 0 ? (
+    <p class="empty">{t(lang, 'patches.empty')}</p>
+  ) : (
+    rendered.map(({ p, Content, anchor }) => (
+      <section class="patch prose" id={anchor}>
+        <h2>{p.data.title}</h2>
+        <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date, lang)}</time>
+        <Content />
+        {p.data.source_url && (
+          <p>
+            {t(lang, 'patches.source')}: <a href={p.data.source_url} rel="nofollow noopener" target="_blank">{p.data.source_url}</a>
+          </p>
+        )}
+      </section>
+    ))
+  )}
+</Base>

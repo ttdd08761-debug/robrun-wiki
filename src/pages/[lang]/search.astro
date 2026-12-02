@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, langPaths, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang} title={t(lang, 'search.title')} path="/search/">
+  <div data-pagefind-ignore="all">
+    <h1>{t(lang, 'search.title')}</h1>
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="search"></div>
+    <p class="lead" id="search-note" hidden>{t(lang, 'search.devNote')}</p>
+  </div>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    (function () {
+      if (typeof PagefindUI === 'undefined') {
+        document.getElementById('search-note').hidden = false;
+        return;
+      }
+      var ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+      // поддержка ссылок вида /ru/search/?q=пистолет
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    })();
+  </script>
+  <style is:global>
+    :root {
+      --pagefind-ui-primary: #f2b33d;
+      --pagefind-ui-text: #e8e6e3;
+      --pagefind-ui-background: #1a1c20;
+      --pagefind-ui-border: #30343b;
+      --pagefind-ui-tag: #23262c;
+    }
+  </style>
+</Base>

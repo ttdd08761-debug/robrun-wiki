@@ -1,0 +1,69 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import EntryMeta from '../../../components/EntryMeta.astro';
+import { LANGS, t, pick, pickList, paragraphs, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const locations = await getCollection('locations');
+  return LANGS.flatMap((lang) =>
+    locations.map((loc) => ({ params: { lang, slug: loc.id }, props: { loc } })),
+  );
+}
+
+interface Props {
+  loc: CollectionEntry<'locations'>;
+}
+
+const lang = Astro.params.lang as Lang;
+const { loc } = Astro.props;
+const d = loc.data;
+const name = pick(d.name, lang);
+const desc = pick(d.description, lang);
+const loot = pickList(d.loot, lang);
+const district = pick(d.district, lang);
+const type = pick(d.type, lang);
+
+const metaDesc =
+  (desc ? desc.slice(0, 150) : name) + (lang === 'ru' ? ' | ROB RUN Вики' : ' | ROB RUN Wiki');
+
+const base = Astro.site!;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t(lang, 'site.name'), item: new URL(`/${lang}/`, base).toString() },
+    { '@type': 'ListItem', position: 2, name: t(lang, 'locations.title'), item: new URL(`/${lang}/locations/`, base).toString() },
+    { '@type': 'ListItem', position: 3, name, item: new URL(`/${lang}/locations/${loc.id}/`, base).toString() },
+  ],
+};
+---
+
+<Base lang={lang} title={name} description={metaDesc} path={`/locations/${loc.id}/`} jsonLd={jsonLd}>
+  <div class="crumbs" data-pagefind-ignore>
+    <a href={`/${lang}/locations/`}>{t(lang, 'locations.title')}</a> › {name}
+  </div>
+  <h1>{name}</h1>
+
+  <div class="entry">
+    <div class="prose">
+      {desc && paragraphs(desc).map((p) => <p>{p}</p>)}
+      {loot.length > 0 && (
+        <>
+          <h2>{t(lang, 'loc.loot')}</h2>
+          <ul>{loot.map((x) => <li>{x}</li>)}</ul>
+        </>
+      )}
+    </div>
+
+    <aside class="infobox">
+      {d.image && <img src={d.image} alt={name} width="280" height="160" loading="lazy" />}
+      <dl>
+        {district && (<><dt>{t(lang, 'loc.district')}</dt><dd>{district}</dd></>)}
+        {type && (<><dt>{t(lang, 'loc.type')}</dt><dd>{type}</dd></>)}
+      </dl>
+    </aside>
+  </div>
+
+  <EntryMeta lang={lang} source={d.source} sourceUrl={d.source_url} checkedPatch={d.checked_patch} updated={d.updated} />
+</Base>

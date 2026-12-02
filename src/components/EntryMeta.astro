@@ -1,0 +1,22 @@
+---
+// Нижний блок любой записи: источник, патч проверки, дата, ссылка «нашёл ошибку».
+import SourceBadge from './SourceBadge.astro';
+import { t, fmtDate, type Lang } from '../i18n';
+import { SITE } from '../site.config';
+
+interface Props {
+  lang: Lang;
+  source: 'game' | 'official' | 'community' | 'unconfirmed';
+  sourceUrl?: string | null;
+  checkedPatch?: string | null;
+  updated: Date;
+}
+const { lang, source, sourceUrl, checkedPatch, updated } = Astro.props;
+---
+
+<div class="meta" data-pagefind-ignore>
+  <span>{t(lang, 'source.label')}: <SourceBadge lang={lang} source={source} url={sourceUrl} /></span>
+  {checkedPatch && <span>{t(lang, 'item.checked')}: <b>{checkedPatch}</b></span>}
+  <span>{t(lang, 'item.updated')}: <time datetime={updated.toISOString()}>{fmtDate(updated, lang)}</time></span>
+  {SITE.discordUrl && <a href={SITE.discordUrl} rel="noopener" target="_blank">{t(lang, 'report')}</a>}
+</div>

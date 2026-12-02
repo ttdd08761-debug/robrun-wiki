@@ -1,0 +1,21 @@
+---
+// Корень сайта: отправляем игрока на русскую или английскую версию по языку браузера.
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>ROB RUN Wiki</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/ru/" />
+    <script is:inline>
+      var l = (navigator.language || 'ru').toLowerCase();
+      location.replace(l.startsWith('ru') || l.startsWith('uk') || l.startsWith('be') || l.startsWith('kk') ? '/ru/' : '/en/');
+    </script>
+    <meta http-equiv="refresh" content="2; url=/ru/" />
+  </head>
+  <body>
+    <a href="/ru/">Русский</a> · <a href="/en/">English</a>
+  </body>
+</html>

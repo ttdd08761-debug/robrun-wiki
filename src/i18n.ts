@@ -1,0 +1,144 @@
+export const LANGS = ['ru', 'en'] as const;
+export type Lang = (typeof LANGS)[number];
+export const DEFAULT_LANG: Lang = 'ru';
+
+const ru = {
+  'site.name': 'ROB RUN Вики',
+  'site.tagline': 'База знаний по ROB RUN: предметы, локации, гайды и патчи',
+  'nav.home': 'Главная',
+  'nav.items': 'Предметы',
+  'nav.locations': 'Локации',
+  'nav.guides': 'Гайды',
+  'nav.patches': 'Патчи',
+  'nav.search': 'Поиск',
+  online: 'Онлайн в Steam',
+  'home.sections': 'Разделы',
+  'home.latestPatches': 'Последние патчи',
+  'home.guides': 'Свежие гайды',
+  'home.count': 'записей',
+  'items.title': 'Предметы',
+  'items.desc': 'Все предметы ROB RUN: цены, редкость и где достать.',
+  'items.filter': 'Найти предмет…',
+  'items.allCategories': 'Все категории',
+  'items.empty': 'Предметов пока нет. Добавь первый через редактор (/admin/).',
+  'col.name': 'Название',
+  'col.category': 'Категория',
+  'col.rarity': 'Редкость',
+  'col.price': 'Цена',
+  'col.sell': 'Продажа',
+  'item.howToGet': 'Как получить',
+  'item.description': 'Описание',
+  'item.checked': 'Проверено на патче',
+  'item.updated': 'Обновлено',
+  'locations.title': 'Локации',
+  'locations.desc': 'Районы, здания и точки интереса ROB RUN с лутом.',
+  'locations.empty': 'Локаций пока нет. Добавь первую через редактор (/admin/).',
+  'loc.district': 'Район',
+  'loc.type': 'Тип',
+  'loc.loot': 'Лут',
+  'guides.title': 'Гайды',
+  'guides.desc': 'Гайды по ROB RUN для новичков и опытных игроков.',
+  'guides.empty': 'Гайдов на этом языке пока нет.',
+  'patches.title': 'Патчи и новости',
+  'patches.desc': 'История обновлений ROB RUN.',
+  'patches.empty': 'Записей о патчах пока нет.',
+  'patches.source': 'Источник',
+  'search.title': 'Поиск по вики',
+  'search.devNote': 'Поиск работает после сборки (npm run build && npm run preview).',
+  'source.label': 'Источник данных',
+  'source.game': 'Файлы игры',
+  'source.official': 'Официально',
+  'source.community': 'Сообщество',
+  'source.unconfirmed': 'Не подтверждено',
+  report: 'Нашёл ошибку? Напиши нам в Discord',
+  'footer.disclaimer':
+    'Неофициальный фанатский проект. Не связан с Kefir. Все торговые марки принадлежат их владельцам.',
+  notfound: 'Страница не найдена',
+  'notfound.back': 'На главную',
+};
+
+const en: Record<keyof typeof ru, string> = {
+  'site.name': 'ROB RUN Wiki',
+  'site.tagline': 'ROB RUN knowledge base: items, locations, guides and patches',
+  'nav.home': 'Home',
+  'nav.items': 'Items',
+  'nav.locations': 'Locations',
+  'nav.guides': 'Guides',
+  'nav.patches': 'Patches',
+  'nav.search': 'Search',
+  online: 'Online on Steam',
+  'home.sections': 'Sections',
+  'home.latestPatches': 'Latest patches',
+  'home.guides': 'Latest guides',
+  'home.count': 'entries',
+  'items.title': 'Items',
+  'items.desc': 'Every ROB RUN item: prices, rarity and where to get it.',
+  'items.filter': 'Find an item…',
+  'items.allCategories': 'All categories',
+  'items.empty': 'No items yet. Add the first one in the editor (/admin/).',
+  'col.name': 'Name',
+  'col.category': 'Category',
+  'col.rarity': 'Rarity',
+  'col.price': 'Price',
+  'col.sell': 'Sell',
+  'item.howToGet': 'How to get',
+  'item.description': 'Description',
+  'item.checked': 'Checked on patch',
+  'item.updated': 'Updated',
+  'locations.title': 'Locations',
+  'locations.desc': 'ROB RUN districts, buildings and points of interest with loot.',
+  'locations.empty': 'No locations yet. Add the first one in the editor (/admin/).',
+  'loc.district': 'District',
+  'loc.type': 'Type',
+  'loc.loot': 'Loot',
+  'guides.title': 'Guides',
+  'guides.desc': 'ROB RUN guides for new and experienced players.',
+  'guides.empty': 'No guides in this language yet.',
+  'patches.title': 'Patches & news',
+  'patches.desc': 'ROB RUN update history.',
+  'patches.empty': 'No patch notes yet.',
+  'patches.source': 'Source',
+  'search.title': 'Search the wiki',
+  'search.devNote': 'Search works after a build (npm run build && npm run preview).',
+  'source.label': 'Data source',
+  'source.game': 'Game files',
+  'source.official': 'Official',
+  'source.community': 'Community',
+  'source.unconfirmed': 'Unconfirmed',
+  report: 'Found a mistake? Tell us on Discord',
+  'footer.disclaimer':
+    'Unofficial fan project. Not affiliated with Kefir. All trademarks belong to their owners.',
+  notfound: 'Page not found',
+  'notfound.back': 'Back to home',
+};
+
+export const ui = { ru, en };
+export type UIKey = keyof typeof ru;
+
+export const t = (lang: Lang, key: UIKey): string => ui[lang][key] ?? ui.ru[key];
+
+export const langPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+
+/** Текст на нужном языке; если перевода нет — берём русский. */
+export const pick = (v: Partial<Record<Lang, string | null | undefined>> | undefined | null, lang: Lang): string =>
+  (v?.[lang] || v?.ru || '').trim();
+
+/** Список на нужном языке; если пуст — берём русский. */
+export const pickList = (
+  v: Partial<Record<Lang, string[] | null | undefined>> | undefined | null,
+  lang: Lang,
+): string[] => {
+  const own = v?.[lang];
+  return own && own.length ? own : v?.ru ?? [];
+};
+
+const locale = (lang: Lang) => (lang === 'ru' ? 'ru-RU' : 'en-US');
+
+export const fmtDate = (d: Date, lang: Lang) =>
+  d.toLocaleDateString(locale(lang), { year: 'numeric', month: 'long', day: 'numeric' });
+
+export const fmtNum = (n: number | null | undefined, lang: Lang) =>
+  typeof n === 'number' ? n.toLocaleString(locale(lang)) : '—';
+
+export const paragraphs = (text: string) =>
+  text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);

@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { t, langPaths, fmtDate, type Lang, type UIKey } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+
+const items = await getCollection('items');
+const locations = await getCollection('locations');
+const guides = (await getCollection('guides', (g) => g.data.lang === lang && !g.data.draft))
+  .sort((a, b) => b.data.updated.valueOf() - a.data.updated.valueOf())
+  .slice(0, 6);
+const patches = (await getCollection('patches', (p) => p.data.lang === lang))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+const allGuides = await getCollection('guides', (g) => g.data.lang === lang && !g.data.draft);
+const allPatches = await getCollection('patches', (p) => p.data.lang === lang);
+
+const sections: { path: string; key: UIKey; desc: UIKey; count: number }[] = [
+  { path: '/items/', key: 'nav.items', desc: 'items.desc', count: items.length },
+  { path: '/locations/', key: 'nav.locations', desc: 'locations.desc', count: locations.length },
+  { path: '/guides/', key: 'nav.guides', desc: 'guides.desc', count: allGuides.length },
+  { path: '/patches/', key: 'nav.patches', desc: 'patches.desc', count: allPatches.length },
+];
+
+const slugOf = (id: string) => id.split('/').slice(1).join('/');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: t(lang, 'site.name'),
+  url: new URL(`/${lang}/`, Astro.site).toString(),
+  inLanguage: lang,
+  about: { '@type': 'VideoGame', name: 'ROB RUN', author: { '@type': 'Organization', name: 'Kefir' } },
+};
+---
+
+<Base lang={lang} title={t(lang, 'site.name')} path="/" jsonLd={jsonLd}>
+  <h1>{t(lang, 'site.name')}</h1>
+  <p class="lead">{t(lang, 'site.tagline')}</p>
+
+  <h2>{t(lang, 'home.sections')}</h2>
+  <div class="grid">
+    {sections.map((s) => (
+      <a class="card" href={`/${lang}${s.path}`}>
+        <div class="num">{s.count}</div>
+        <h3>{t(lang, s.key)}</h3>
+        <p>{t(lang, s.desc)}</p>
+      </a>
+    ))}
+  </div>
+
+  {patches.length > 0 && (
+    <>
+      <h2>{t(lang, 'home.latestPatches')}</h2>
+      <ul class="links">
+        {patches.map((p) => (
+          <li>
+            <a href={`/${lang}/patches/#${slugOf(p.id)}`}>{p.data.title}</a>
+            <small>{fmtDate(p.data.date, lang)}</small>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {guides.length > 0 && (
+    <>
+      <h2>{t(lang, 'home.guides')}</h2>
+      <ul class="links">
+        {guides.map((g) => (
+          <li>
+            <a href={`/${lang}/guides/${slugOf(g.id)}/`}>{g.data.title}</a>
+            <small>{g.data.description}</small>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</Base>

@@ -1,0 +1,59 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { t, fmtDate, type Lang } from '../../../i18n';
+
+// id гайда = "<язык>/<slug>", например "ru/what-is-rob-run"
+const slugOf = (id: string) => id.split('/').slice(1).join('/');
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => !g.data.draft);
+  return guides.map((guide) => {
+    const slug = guide.id.split('/').slice(1).join('/');
+    const alternates = guides
+      .filter((g) => g.id.split('/').slice(1).join('/') === slug)
+      .map((g) => g.data.lang);
+    return { params: { lang: guide.data.lang, slug }, props: { guide, alternates } };
+  });
+}
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  alternates: Lang[];
+}
+
+const lang = Astro.params.lang as Lang;
+const { guide, alternates } = Astro.props;
+const { Content } = await render(guide);
+const slug = slugOf(guide.id);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.data.title,
+  description: guide.data.description,
+  inLanguage: lang,
+  dateModified: guide.data.updated.toISOString(),
+  about: { '@type': 'VideoGame', name: 'ROB RUN' },
+};
+---
+
+<Base
+  lang={lang}
+  title={guide.data.title}
+  description={guide.data.description}
+  path={`/guides/${slug}/`}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <div class="crumbs" data-pagefind-ignore>
+    <a href={`/${lang}/guides/`}>{t(lang, 'guides.title')}</a> › {guide.data.title}
+  </div>
+  <article class="prose">
+    <h1>{guide.data.title}</h1>
+    <p class="lead">
+      {t(lang, 'item.updated')}: <time datetime={guide.data.updated.toISOString()}>{fmtDate(guide.data.updated, lang)}</time>
+    </p>
+    <Content />
+  </article>
+</Base>

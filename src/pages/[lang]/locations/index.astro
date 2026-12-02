@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { t, langPaths, pick, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+const locations = (await getCollection('locations')).sort((a, b) =>
+  pick(a.data.name, lang).localeCompare(pick(b.data.name, lang), lang),
+);
+---
+
+<Base lang={lang} title={t(lang, 'locations.title')} description={t(lang, 'locations.desc')} path="/locations/">
+  <h1>{t(lang, 'locations.title')}</h1>
+  <p class="lead">{t(lang, 'locations.desc')}</p>
+
+  {locations.length === 0 ? (
+    <p class="empty">{t(lang, 'locations.empty')}</p>
+  ) : (
+    <table class="list">
+      <thead>
+        <tr>
+          <th>{t(lang, 'col.name')}</th>
+          <th>{t(lang, 'loc.district')}</th>
+          <th>{t(lang, 'loc.type')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {locations.map((l) => (
+          <tr>
+            <td><a href={`/${lang}/locations/${l.id}/`}>{pick(l.data.name, lang)}</a></td>
+            <td>{pick(l.data.district, lang) || '—'}</td>
+            <td>{pick(l.data.type, lang) || '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</Base>

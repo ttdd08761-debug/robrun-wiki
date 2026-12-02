@@ -1,0 +1,15 @@
+---
+import { t, type Lang, type UIKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  source: 'game' | 'official' | 'community' | 'unconfirmed';
+  url?: string | null;
+}
+const { lang, source, url } = Astro.props;
+const label = t(lang, `source.${source}` as UIKey);
+---
+
+<span class={`badge src-${source}`} title={t(lang, 'source.label')}>
+  {url ? <a href={url} rel="nofollow noopener" target="_blank">{label}</a> : label}
+</span>

@@ -1,0 +1,196 @@
+# Настройки редактора /admin/ (Sveltia CMS, совместим с форматом Decap CMS)
+backend:
+  name: github
+  repo: YOUR_GITHUB_LOGIN/robrun-wiki   # <-- ЗАМЕНИ на свой логин/репозиторий
+  branch: main
+  commit_messages:
+    create: 'Добавлено: {{collection}} «{{slug}}»'
+    update: 'Обновлено: {{collection}} «{{slug}}»'
+    delete: 'Удалено: {{collection}} «{{slug}}»'
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: items
+    label: 'Предметы'
+    label_singular: 'Предмет'
+    folder: src/content/items
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: '{{fields.slug}}'
+    summary: '{{name.ru}}'
+    fields:
+      - &slug
+        label: 'Адрес страницы (латиница, через дефис)'
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Только a-z, 0-9 и дефис, например golden-fuse']
+      - label: 'Название'
+        name: name
+        widget: object
+        fields:
+          - { label: 'RU', name: ru, widget: string }
+          - { label: 'EN', name: en, widget: string, required: false }
+      - label: 'Категория'
+        name: category
+        widget: object
+        fields:
+          - { label: 'RU', name: ru, widget: string }
+          - { label: 'EN', name: en, widget: string, required: false }
+      - label: 'Редкость'
+        name: rarity
+        widget: object
+        required: false
+        fields:
+          - { label: 'RU', name: ru, widget: string, required: false }
+          - { label: 'EN', name: en, widget: string, required: false }
+      - { label: 'Цена покупки', name: price, widget: number, value_type: int, required: false }
+      - { label: 'Цена продажи', name: sell_price, widget: number, value_type: int, required: false }
+      - label: 'Как получить'
+        name: how_to_get
+        widget: object
+        required: false
+        fields:
+          - { label: 'RU', name: ru, widget: list, required: false }
+          - { label: 'EN', name: en, widget: list, required: false }
+      - label: 'Описание'
+        name: description
+        widget: object
+        required: false
+        fields:
+          - { label: 'RU', name: ru, widget: text, required: false }
+          - { label: 'EN', name: en, widget: text, required: false }
+      - { label: 'Картинка', name: image, widget: image, required: false }
+      - &source
+        label: 'Источник данных'
+        name: source
+        widget: select
+        default: unconfirmed
+        options:
+          - { label: 'Файлы игры', value: game }
+          - { label: 'Официально (Kefir, Discord, Steam)', value: official }
+          - { label: 'Сообщество (проверено игроками)', value: community }
+          - { label: 'Не подтверждено', value: unconfirmed }
+      - { label: 'Ссылка на источник', name: source_url, widget: string, required: false }
+      - { label: 'Проверено на патче', name: checked_patch, widget: string, required: false }
+      - { label: 'Дата обновления', name: updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, default: '{{now}}' }
+
+  - name: locations
+    label: 'Локации'
+    label_singular: 'Локация'
+    folder: src/content/locations
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: '{{fields.slug}}'
+    summary: '{{name.ru}}'
+    fields:
+      - *slug
+      - label: 'Название'
+        name: name
+        widget: object
+        fields:
+          - { label: 'RU', name: ru, widget: string }
+          - { label: 'EN', name: en, widget: string, required: false }
+      - label: 'Район'
+        name: district
+        widget: object
+        required: false
+        fields:
+          - { label: 'RU', name: ru, widget: string, required: false }
+          - { label: 'EN', name: en, widget: string, required: false }
+      - label: 'Тип'
+        name: type
+        widget: object
+        required: false
+        fields:
+          - { label: 'RU', name: ru, widget: string, required: false }
+          - { label: 'EN', name: en, widget: string, required: false }
+      - label: 'Лут'
+        name: loot
+        widget: object
+        required: false
+        fields:
+          - { label: 'RU', name: ru, widget: list, required: false }
+          - { label: 'EN', name: en, widget: list, required: false }
+      - label: 'Описание'
+        name: description
+        widget: object
+        required: false
+        fields:
+          - { label: 'RU', name: ru, widget: text, required: false }
+          - { label: 'EN', name: en, widget: text, required: false }
+      - { label: 'Картинка', name: image, widget: image, required: false }
+      - *source
+      - { label: 'Ссылка на источник', name: source_url, widget: string, required: false }
+      - { label: 'Проверено на патче', name: checked_patch, widget: string, required: false }
+      - { label: 'Дата обновления', name: updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, default: '{{now}}' }
+
+  - name: guides_ru
+    label: 'Гайды (RU)'
+    label_singular: 'Гайд'
+    folder: src/content/guides/ru
+    create: true
+    slug: '{{fields.url}}'
+    fields:
+      - &url
+        label: 'Адрес страницы (латиница, через дефис)'
+        name: url
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Только a-z, 0-9 и дефис, например beginner-guide']
+      - { label: 'Заголовок', name: title, widget: string }
+      - { label: 'Краткое описание (для Google, до 160 символов)', name: description, widget: string }
+      - { label: 'Язык', name: lang, widget: hidden, default: ru }
+      - { label: 'Дата обновления', name: updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, default: '{{now}}' }
+      - { label: 'Черновик (не публиковать)', name: draft, widget: boolean, default: false }
+      - { label: 'Текст', name: body, widget: markdown }
+
+  - name: guides_en
+    label: 'Guides (EN)'
+    label_singular: 'Guide'
+    folder: src/content/guides/en
+    create: true
+    slug: '{{fields.url}}'
+    fields:
+      - *url
+      - { label: 'Title', name: title, widget: string }
+      - { label: 'Short description (for Google, up to 160 chars)', name: description, widget: string }
+      - { label: 'Lang', name: lang, widget: hidden, default: en }
+      - { label: 'Updated', name: updated, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, default: '{{now}}' }
+      - { label: 'Draft', name: draft, widget: boolean, default: false }
+      - { label: 'Body', name: body, widget: markdown }
+
+  - name: patches_ru
+    label: 'Патчи (RU)'
+    label_singular: 'Патч'
+    folder: src/content/patches/ru
+    create: true
+    slug: '{{fields.url}}'
+    fields:
+      - *url
+      - { label: 'Заголовок', name: title, widget: string }
+      - { label: 'Язык', name: lang, widget: hidden, default: ru }
+      - { label: 'Дата', name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, default: '{{now}}' }
+      - { label: 'Ссылка на источник (Discord/Steam)', name: source_url, widget: string, required: false }
+      - { label: 'Текст', name: body, widget: markdown }
+
+  - name: patches_en
+    label: 'Patches (EN)'
+    label_singular: 'Patch'
+    folder: src/content/patches/en
+    create: true
+    slug: '{{fields.url}}'
+    fields:
+      - *url
+      - { label: 'Title', name: title, widget: string }
+      - { label: 'Lang', name: lang, widget: hidden, default: en }
+      - { label: 'Date', name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, default: '{{now}}' }
+      - { label: 'Source URL (Discord/Steam)', name: source_url, widget: string, required: false }
+      - { label: 'Body', name: body, widget: markdown }

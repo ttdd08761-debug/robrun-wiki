@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { t, langPaths, pick, fmtNum, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = Astro.params.lang as Lang;
+const items = (await getCollection('items')).sort((a, b) =>
+  pick(a.data.name, lang).localeCompare(pick(b.data.name, lang), lang),
+);
+const categories = [...new Set(items.map((i) => pick(i.data.category, lang)))].sort((a, b) =>
+  a.localeCompare(b, lang),
+);
+---
+
+<Base lang={lang} title={t(lang, 'items.title')} description={t(lang, 'items.desc')} path="/items/">
+  <h1>{t(lang, 'items.title')}</h1>
+  <p class="lead">{t(lang, 'items.desc')}</p>
+
+  {items.length === 0 ? (
+    <p class="empty">{t(lang, 'items.empty')}</p>
+  ) : (
+    <>
+      <div class="filters" data-pagefind-ignore>
+        <input id="q" type="search" placeholder={t(lang, 'items.filter')} autocomplete="off" />
+        <select id="cat">
+          <option value="">{t(lang, 'items.allCategories')}</option>
+          {categories.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+      <table class="list">
+        <thead>
+          <tr>
+            <th>{t(lang, 'col.name')}</th>
+            <th>{t(lang, 'col.category')}</th>
+            <th>{t(lang, 'col.rarity')}</th>
+            <th>{t(lang, 'col.price')}</th>
+            <th>{t(lang, 'col.sell')}</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          {items.map((i) => (
+            <tr
+              data-name={`${i.data.name.ru} ${i.data.name.en ?? ''}`.toLowerCase()}
+              data-cat={pick(i.data.category, lang)}
+            >
+              <td><a href={`/${lang}/items/${i.id}/`}>{pick(i.data.name, lang)}</a></td>
+              <td>{pick(i.data.category, lang)}</td>
+              <td>{pick(i.data.rarity, lang) || '—'}</td>
+              <td class="n">{fmtNum(i.data.price, lang)}</td>
+              <td class="n">{fmtNum(i.data.sell_price, lang)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  <script is:inline>
+    (function () {
+      var q = document.getElementById('q');
+      var cat = document.getElementById('cat');
+      var rows = document.querySelectorAll('#rows tr');
+      if (!q || !cat) return;
+      function apply() {
+        var s = q.value.trim().toLowerCase();
+        var c = cat.value;
+        rows.forEach(function (r) {
+          var ok = (!s || r.dataset.name.indexOf(s) !== -1) && (!c || r.dataset.cat === c);
+          r.hidden = !ok;
+        });
+      }
+      q.addEventListener('input', apply);
+      cat.addEventListener('change', apply);
+    })();
+  </script>
+</Base>
